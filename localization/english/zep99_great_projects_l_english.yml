@@ -1,0 +1,15 @@
+﻿l_english:
+
+great_project_type_construct_great_barracks_eazbi_patch: "Construct Great Barracks $weak_imo$"
+great_project_type_construct_great_barracks_eazbi_patch_desc: "Our military might can be displayed through the construction of a great fortress that accommodates innumerable soldiers. Military commanders will be able to recruit more troops and large garrisons, which in turn will greatly benefit the area's defensive strength."
+great_project_type_construct_great_barracks_eazbi_patch_military_governor_duchy_capital: "Is the [de_jure|E] [duchy|E] [capital|E]"
+great_project_type_construct_great_barracks_eazbi_patch_does_not_already_have_barracks: "Does not already have a [GetBuilding('celestial_great_barracks_1').GetName] [building|E]"
+great_project_type_construct_great_barracks_eazbi_patch_do_not_override_player_building: "Is not held by another player who already has a [duchy_building|E]"
+great_project_type_construct_great_barracks_eazbi_patch_possessive: "Construct Great Barracks"
+great_project_type_construct_great_barracks_eazbi_patch_province_gains_great_barracks_fallback: "The selected [province|E]"
+great_project_type_construct_great_barracks_eazbi_patch_province_gains_great_barracks: "[SelectLocalization(province.IsValid,province.GetName,'great_project_type_construct_great_barracks_eazbi_patch_province_gains_great_barracks_fallback')] will gain the [GetBuilding('celestial_great_barracks_1').GetName] [building|E]"
+project_great_barracks_replace_tt: "@alert_icon! #alert_trial This will replace the existing [duchy_building|E]#!"
+great_project_type_construct_great_barracks_eazbi_patch_contribution_base_materials: "Construction Materials"
+great_project_type_construct_great_barracks_eazbi_patch_contribution_fort_material: "Fortification Materials"
+great_project_type_construct_great_barracks_eazbi_patch_contribution_work_force: "Workforce"
+great_project_type_construct_great_barracks_eazbi_patch_contribution_soldiers: "Soldiers"

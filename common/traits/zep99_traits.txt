@@ -1,0 +1,86 @@
+﻿mandate_of_piracy = {
+    icon = "mandate_of_piracy.dds"
+    category = fame
+    add_commander_trait = yes
+    random_creation_weight = 0
+    random_creation = 0
+    same_opinion = 25
+    martial = 6
+    prowess = 3
+    dread_baseline_add = 30
+    character_travel_speed = 100
+    naval_movement_speed_mult = 0.5
+    embarkation_cost_mult = -0.5
+    maa_siege_value_add = 1
+    dread_gain_mult = 200
+
+    flag = eazbi_patch_trait_enable_raiding_without_restrictions
+    flag = eazbi_patch_trait_enable_river_travel
+    flag = eazbi_patch_allow_give_inspiration
+}
+
+inspiring_piracy = {
+    icon = "inspiring_piracy.dds"
+    category = fame
+
+    diplomatic_range_mult = 0.1
+    naval_movement_speed_mult = 0.1
+    embarkation_cost_mult = -0.1
+
+    flag = eazbi_patch_trait_enable_raiding_without_restrictions
+}
+
+life_of_donation = {
+    category = fame
+    icon = "life_of_donation.dds"
+    domain_tax_mult = -6
+    tributary_tax_mult = -1
+    domicile_monthly_gold_mult = 3
+    monthly_piety = 5
+    monthly_prestige_gain_mult = -1
+}
+
+content_with_life = {
+    category = fame
+    icon = "content_with_life.dds"
+    stress_gain_mult = -1
+    monthly_lifestyle_xp_gain_mult = -100
+    monthly_piety_gain_mult = -1
+    monthly_prestige_gain_mult = -1
+    max_personal_schemes_add = 5
+    max_hostile_schemes_add = 4
+    max_political_schemes_add = 4
+
+    knight_effectiveness_mult = 4.5
+    accolade_glory_gain_mult = 0.5
+}
+
+immortal_celibate = {
+    icon = "immortal.dds"
+    # This is definitely a very clever allusion to the 10k immortals and not just landing arbitrarily on a certain number of zeros.
+    ruler_designer_cost = 10000
+
+    opposites = { incapable }
+
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    NOT = { exists = this }
+                }
+                desc = trait_immortal_desc
+            }
+            desc = trait_immortal_character_desc
+        }
+    }
+
+    immortal = yes
+    can_have_children = no
+    # Dummy flags — just here for loc really.
+    flag = is_immortal
+    flag = immortal_visuals
+    flag = immortal_fertility
+    flag = immortal_incapability
+    long_reign_bonus_mult = -1000
+    no_prowess_loss_from_age = yes
+}

@@ -1,0 +1,249 @@
+﻿eazbi_patch_add_to_emperor_support_interaction = {
+    category = interaction_category_diplomacy
+    icon = rethinking_the_future
+    desc = eazbi_patch_add_to_emperor_support_interaction_desc
+
+    common_interaction = yes
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+    ai_will_do = 0
+    is_shown = {
+        debug_only = yes
+        scope:actor = {
+            OR = {
+                AND = {
+                    NOT = {
+                        is_target_in_variable_list = {
+                            name = bestowed_favor
+                            target = scope:recipient
+                        }
+                    }
+                }
+                NOT = {
+                    has_variable_list = bestowed_favor
+                }
+            }
+        }
+        scope:actor.primary_title.tier >= scope:recipient.primary_title.tier
+        scope:actor != scope:recipient
+    }
+
+    on_accept = {
+        scope:actor = {
+            every_in_list = {
+                variable = bestowed_favor
+                scope:actor = {
+                    remove_list_variable = {
+                        name = bestowed_favor
+                        target = prev
+                    }
+                }
+                remove_character_modifier = imperial_favor_modifier
+            }
+            add_to_variable_list = {
+                name = bestowed_favor
+                target = scope:recipient
+            }
+        }
+        scope:recipient = {
+            custom_tooltip = {
+                text = emperor_support_positive
+            }
+            add_character_modifier = imperial_favor_modifier
+            add_to_variable_list = {
+                name = bestowed_favor_by
+                target = scope:actor
+            }
+        }
+    }
+}
+
+eazbi_patch_check_emperor_support_interaction = {
+    category = interaction_category_diplomacy
+    icon = rethinking_the_future
+    desc = eazbi_patch_check_emperor_support_interaction_desc
+
+    common_interaction = yes
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+    populate_actor_list = {
+        scope:actor = {
+            every_in_list = {
+                variable = bestowed_favor
+
+                add_to_list = characters
+            }
+        }
+    }
+    ai_will_do = 0
+
+    is_shown = {
+        debug_only = yes
+        scope:actor = {
+            is_ai = no
+        }
+        scope:recipient = scope:actor
+    }
+
+    on_accept = {
+        scope:actor = {
+            add_to_variable_list = {
+                name = bestowed_favor
+                target = scope:recipient
+            }
+        }
+    }
+}
+
+eazbi_patch_remove_from_emperor_support_interaction = {
+    category = interaction_category_diplomacy
+    icon = rethinking_the_future
+    desc = eazbi_patch_remove_from_emperor_support_interaction_desc
+
+    common_interaction = yes
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+    ai_will_do = 0
+    is_shown = {
+        scope:actor = {
+            is_target_in_variable_list = {
+                name = bestowed_favor
+                target = scope:recipient
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            remove_list_variable = {
+                name = bestowed_favor
+                target = scope:recipient
+            }
+        }
+    }
+}
+
+eazbi_patch_remove_from_emperor_support_except_character_interaction = {
+    category = interaction_category_diplomacy
+    icon = rethinking_the_future
+    desc = eazbi_patch_remove_from__emperor_support_except_character_interaction_desc
+
+    common_interaction = yes
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+    ai_will_do = 0
+    is_shown = {
+        debug_only = yes
+        scope:actor = {
+            is_ai = no
+        }
+
+        scope:actor = {
+            is_target_in_variable_list = {
+                name = bestowed_favor
+                target = scope:recipient
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            every_in_list = {
+                variable = bestowed_favor
+                if = {
+                    limit = {
+                        this != scope:recipient
+                    }
+                    scope:actor = {
+                        remove_list_variable = {
+                            name = bestowed_favor
+                            target = prev
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+eazbi_patch_request_army_with_imperial_support_interaction = {
+    category = interaction_category_diplomacy
+    icon = rethinking_the_future
+    desc = eazbi_patch_request_army_with_imperial_support_interaction_desc
+
+    common_interaction = yes
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+    populate_actor_list = {
+        scope:actor = {
+            every_in_list = {
+                variable = bestowed_favor_by
+
+                add_to_list = characters
+            }
+        }
+    }
+    ai_will_do = 0
+
+    is_shown = {
+        debug_only = yes
+        scope:actor = {
+            is_ai = no
+            has_variable_list = bestowed_favor_by
+        }
+        scope:recipient = scope:actor
+    }
+
+    on_accept = {
+        scope:secondary_actor = {
+            remove_short_term_gold = 200000
+        }
+        scope:recipient = {
+            spawn_army = {
+                levies = {
+                    value = give_treasury_value
+                    multiply = 1
+                    min = 100
+                }
+                men_at_arms = {
+                    type = light_footmen
+                    men = {
+                        value = give_treasury_value
+                        multiply = 0.4
+                        min = 50
+                    }
+                }
+                men_at_arms = {
+                    type = house_guard
+                    men = {
+                        value = give_treasury_value
+                        multiply = 0.2
+                        min = 50
+                    }
+                }
+                men_at_arms = {
+                    type = bowmen
+                    men = {
+                        value = give_treasury_value
+                        multiply = 0.2
+                        min = 50
+                    }
+                }
+                men_at_arms = {
+                    type = ballista
+                    men = 10
+                }
+                location = scope:recipient.location
+
+                inheritable = no
+
+                name = volunteer_army_name
+            }
+        }
+    }
+}

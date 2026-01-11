@@ -1,0 +1,272 @@
+﻿custom_adopt_interaction = {
+    category = interaction_category_diplomacy
+    interface_priority = 60
+
+    desc = adopt_interaction_desc
+    use_diplomatic_range = yes
+    # auto_accept = yes
+    redirect = {
+        scope:actor = {
+            save_scope_as = secondary_recipient
+        }
+    }
+    populate_recipient_list = {
+        scope:actor = {
+            add_to_list = characters
+            house ?= {
+                every_house_member = {
+                    if = {
+                        limit = {
+                            NOT = { is_in_list = characters }
+                        }
+                    }
+                    add_to_list = characters
+                }
+            }
+        }
+    }
+
+    ai_will_do = 0
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+        }
+
+        scope:recipient = {
+            trigger_if = {
+                limit = {
+                    is_married = yes
+                }
+                is_spouse_of = scope:actor
+            }
+            is_ruler = no
+        }
+
+        scope:recipient.house != scope:actor.house
+    }
+
+    send_option = {
+        is_shown = {
+            scope:actor = scope:secondary_recipient
+            scope:actor = {
+                house ?= {
+                    house_head ?= scope:actor
+                }
+                exists = father
+            }
+        }
+        flag = adopt_as_sibling
+        localization = ADOPT_AS_SIBLING
+    }
+
+    send_options_exclusive = no
+
+    on_accept = {
+        if = {
+            limit = {
+                scope:adopt_as_sibling = no
+            }
+            if = {
+                limit = {
+                    scope:secondary_recipient = scope:actor
+                }
+                show_as_tooltip = {
+                    adopt_effect = {
+                        CHILD = scope:recipient
+                        ADOPTER = scope:actor
+                    }
+                }
+                hidden_effect = {
+                    scope:actor = { trigger_event = adoption.0001 }
+                }
+            }
+            else = {
+                show_as_tooltip = {
+                    adopt_effect = {
+                        CHILD = scope:recipient
+                        ADOPTER = scope:secondary_recipient
+                    }
+                }
+                hidden_effect = {
+                    adopt_effect = {
+                        CHILD = scope:recipient
+                        ADOPTER = scope:secondary_recipient
+                    }
+                    scope:secondary_recipient = {
+                        create_character_memory = {
+                            type = adopted_a_child
+                            participants = {
+                                child = scope:recipient
+                            }
+                        }
+                    }
+                    scope:recipient = {
+                        create_character_memory = {
+                            type = was_adopted
+                            participants = {
+                                parent = scope:secondary_recipient
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+
+        else = {
+            scope:actor.father = {
+                save_scope_as = father
+            }
+            scope:actor.mother = {
+                save_scope_as = mother
+            }
+            if = {
+                limit = {
+                    scope:father = {
+                        days_since_death >= 0
+                    }
+                }
+                save_scope_value_as = {
+                    name = father_passed_away
+                    value = yes
+                }
+            }
+
+            scope:actor = {
+                custom_tooltip = {
+                    text = adoption_father_passed_away_tt
+                }
+            }
+            show_as_tooltip = {
+                if = {
+                    limit = {
+                        exists = scope:mother
+                    }
+                    adopt_as_sibling_spouse_effect = {
+                        CHILD = scope:recipient
+                        ADOPTER = scope:mother
+                    }
+                }
+                adopt_as_sibling_effect = {
+                    CHILD = scope:recipient
+                    ADOPTER = scope:father
+                    SIBLING = scope:actor
+                }
+            }
+            hidden_effect = {
+                if = {
+                    limit = {
+                        exists = scope:mother
+                    }
+                    adopt_as_sibling_spouse_effect = {
+                        CHILD = scope:recipient
+                        ADOPTER = scope:mother
+                    }
+                }
+                adopt_as_sibling_effect = {
+                    CHILD = scope:recipient
+                    ADOPTER = scope:father
+                    SIBLING = scope:actor
+                }
+                if = {
+                    limit = {
+                        scope:father_passed_away = yes
+                    }
+                    scope:actor = {
+                        create_character_memory = {
+                            type = adopted_as_sibling
+                            participants = {
+                                child = scope:recipient
+                                parent = scope:father
+                            }
+                        }
+                    }
+                    scope:recipient = {
+                        create_character_memory = {
+                            type = was_adopted_as_sibling
+                            participants = {
+                                parent = scope:father
+                                sibling = scope:actor
+                            }
+                        }
+                    }
+                }
+                else = {
+                    scope:father = {
+                        create_character_memory = {
+                            type = adopted_a_child
+                            participants = {
+                                child = scope:recipient
+                            }
+                        }
+                    }
+                    scope:recipient = {
+                        create_character_memory = {
+                            type = was_adopted
+                            participants = {
+                                parent = scope:father
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    ai_instant_response = yes
+
+
+
+    ai_accept = {
+
+        base = 0
+        modifier = {
+            desc = their_age_compare_to_me_tt
+            scope:adopt_as_sibling = no
+            NOT = { scope:actor = scope:secondary_recipient }
+            add = age_difference
+        }
+        modifier = {
+            desc = your_age_compare_to_me_tt
+            scope:adopt_as_sibling = no
+            scope:actor = scope:secondary_recipient
+            add = age_difference
+        }
+        modifier = {
+            desc = your_mother_age_compare_to_me_tt
+            scope:adopt_as_sibling = yes
+            exists = scope:actor.mother
+            add = {
+                value = 0
+                if = {
+                    limit = {
+                        year_mother_adult > scope:recipient.year_of_birth
+                    }
+                    add = year_mother_difference
+                }
+                else = {
+                    add = 100
+                }
+            }
+        }
+        modifier = {
+            desc = your_father_age_compare_to_me_tt
+            scope:adopt_as_sibling = yes
+            exists = scope:actor.father
+            add = {
+                value = 0
+                if = {
+                    limit = {
+                        year_father_adult > scope:recipient.year_of_birth
+                    }
+                    add = year_father_difference
+                }
+                else = {
+                    add = 100
+                }
+            }
+        }
+    }
+
+}

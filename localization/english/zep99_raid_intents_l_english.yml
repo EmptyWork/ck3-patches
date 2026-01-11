@@ -1,0 +1,13 @@
+﻿l_english:
+capture_intent_immortal: "$capture_intent_nomadic$ $weak_imo$"
+capture_intent_immortal_desc: "$capture_intent_immortal_loot$\n\n$capture_intent_immortal_effects$\n\n$capture_intent_immortal_modifiers$\n$capture_intent_immortal_flavor$"
+capture_intent_immortal_loot: "#bol Types of Loot:#!\n\t\t$BULLET$[gold_i][gold|E]: #V 5%#!"
+capture_intent_immortal_effects: "$capture_intent_nomadic_effects$"
+capture_intent_immortal_modifiers: "$capture_intent_nomadic_modifiers$"
+capture_intent_immortal_flavor: "$capture_intent_nomadic_flavor$"
+
+adventure_intent_immortal: "Adventure $weak_imo$"
+adventure_intent_immortal_desc: "$adventure_intent_immortal_loot$\n\n$adventure_intent_immortal_modifiers$\n$adventure_intent_immortal_flavor$"
+adventure_intent_immortal_loot: "#bol Types of Loot:#!\n\t\t$BULLET$[gold_i][gold|E]: #V 1%#!\n\t\t$BULLET$[prestige_i][prestige|E]: #V 1%#!"
+adventure_intent_immortal_modifiers: "#bol Army Modifiers:#!\n\t\t$BULLET$Hostile County Attrition: #P -1%#!\n\t\t$BULLET$[army|E] [loot|E] Capacity: #P +3%#!\n\t\t$BULLET$[command_modifier_i|E][raid|E] Speed: #N -1%#!\n\t\t$BULLET$Movement Speed over land while [raiding|e]: #N -5%#!"
+adventure_intent_immortal_flavor: "#weak Our boats will be heavy with loot, as we look to distant shores for loot and plunder.#!"

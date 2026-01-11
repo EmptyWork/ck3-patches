@@ -1,0 +1,122 @@
+﻿eazbi_patch_ask_to_feudal_interaction = {
+    category = interaction_category_vassal
+    icon = demand_admin_interaction
+    desc = eazbi_patch_ask_to_feudal_interaction_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+        }
+        scope:actor != scope:recipient
+        scope:recipient = {
+            government_allows = administrative
+            highest_held_title_tier >= tier_barony
+            top_liege = scope:actor
+            OR = {
+                NOT = { has_same_culture_heritage = scope:actor }
+                faith = { religion = religion:christianity_religion }
+                capital_county.title_province = { geographical_region = world_europe }
+            }
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        scope:recipient = {
+            has_same_culture_heritage = scope:actor
+            NOT = {
+                capital_county.title_province = {
+                    geographical_region = world_asia_china
+                    geographical_region = world_asia_japan
+                    geographical_region = world_asia_korea
+                }
+            }
+            custom_tooltip = {
+                text = ask_to_feudal_no_valid_government
+                NOT = {
+                    OR = {
+                        government_has_flag = government_is_theocrazy
+                        government_has_flag = government_is_clan
+                        government_has_flag = government_is_feudal
+                        government_has_flag = government_is_mandala
+                        government_has_flag = government_is_wanua
+                        government_has_flag = government_is_tribal
+                        government_has_flag = government_is_republic
+                    }
+                }
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            add_prestige = {
+                value = give_treasury_value
+                multiply = -1.2
+            }
+        }
+        scope:recipient = {
+            convert_to_feudalism_from_administrative_effect = yes
+            save_scope_as = actor
+            trigger_event = ep3_decisions_event.4070
+            random_held_title = {
+                limit = {
+                    is_noble_family_title = yes
+                }
+                save_scope_as = title_to_destroy
+                scope:recipient = {
+                    destroy_title = scope:title_to_destroy
+                }
+            }
+            hidden_effect = {
+                every_vassal = {
+                    trigger_event = {
+                        id = ep3_decisions_event.4075
+                        days = 3
+                    }
+                }
+            }
+        }
+    }
+    auto_accept = yes
+
+    ai_will_do = 0
+}
+
+eazbi_patch_destroy_noble_family_interaction = {
+    category = interaction_category_vassal
+    common_interaction = no
+    icon = icon_dismantle_estate
+    desc = eazbi_patch_destroy_noble_family_interaction_desc
+
+    is_shown = {
+        scope:recipient = {
+            liege = scope:actor
+            NOT = {
+                OR = {
+                    government_allows = administrative
+                }
+            }
+            any_held_title = {
+                is_noble_family_title = yes
+            }
+        }
+    }
+
+    auto_accept = yes
+
+    on_accept = {
+        scope:recipient = {
+            random_held_title = {
+                limit = {
+                    is_noble_family_title = yes
+                }
+                save_scope_as = title_to_destroy
+                scope:recipient = {
+                    destroy_title = scope:title_to_destroy
+                }
+            }
+        }
+    }
+}

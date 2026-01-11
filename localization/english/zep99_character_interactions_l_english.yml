@@ -1,0 +1,89 @@
+﻿l_english:
+eazbi_patch_extra_icon_influence_data: "#italic #bold Influence#!#!"
+eazbi_patch_extra_icon_piracy_data: "#italic #bold Piracy Influence Action#!#!"
+
+eazbi_patch_give_inspiring_piracy_interaction:0 "Inspire to Piracy"
+eazbi_patch_give_inspiring_piracy_interaction_desc: "Guide [recipient.GetShortUINameNoTooltip] to piracy\n\n#weak This interaction only available for character with [GetTrait('mandate_of_piracy').GetName( GetNullCharacter )] and will allows [recipient.GetShortUINameNoTooltip] to do raid#!"
+eazbi_patch_give_inspiring_piracy_interaction_extra_icon: "$eazbi_patch_extra_icon_piracy_data$"
+
+eazbi_patch_give_mandate_of_piracy_interaction:0 "Claim Mandate of Piracy"
+eazbi_patch_give_mandate_of_piracy_interaction_desc:0 "Claim your rightful place"
+
+eazbi_patch_weight_remove_interaction:0 "Encourage Exercise"
+eazbi_patch_weight_remove_interaction_desc:0 "Urge [recipient.GetShortUINameNoTooltip] to focus on physical training and personal health"
+
+eazbi_patch_weight_restore_interaction:0 "Refocus on Study"
+eazbi_patch_weight_restore_interaction_desc:0 "Encourage [recipient.GetShortUINameNoTooltip] to return to scholarly pursuits and intellectual growth"
+
+eazbi_patch_non_celestial_give_treasury_interaction: "Send Treasury #weak (Gold to Treasury)#!"
+eazbi_patch_non_celestial_give_treasury_interaction_desc: "Aid [recipient.GetShortUIName] and [recipient.GetHerHis] [recipient.Custom('GetProvinceConcept')] by providing much needed [treasury|E]"
+eazbi_patch_non_celestial_give_treasury_interaction_send_name: "Send Treasury"
+eazbi_patch_non_celestial_give_treasury_interaction_extra_icon: "$eazbi_patch_extra_icon_influence_data$"
+
+eazbi_patch_join_war_interaction: "Offer Military Support #weak (Join war) #!"
+eazbi_patch_join_war_interaction_desc:3 "Offer to come to the aid of an [ally|E], your [overlord|E] or [tributary|E], a defender of your [faith|E] in a [holy_war|E], or help a [vassal|E] put down a Peasant [revolt|E], or help [independent|E] [rulers|E]"
+
+cheat_mark_for_edit_interaction: "Spying #weak (Scheme) #!"
+
+eazbi_patch_give_immortal_celibate_interaction: "Promise of Celibacy $weak_imo$"
+eazbi_patch_give_immortal_celibate_interaction_desc: "Give [recipient.GetShortUIName] inspiration to do celibacy"
+eazbi_patch_remove_immortal_celibate_interaction: "End the Celibacy $weak_imo$"
+eazbi_patch_remove_immortal_celibate_interaction_desc: "End [recipient.GetShortUIName] celibacy"
+
+
+eazbi_patch_send_volunteer_army_interaction: "Send Volunteer Army #weak (Support) #!"
+eazbi_patch_send_volunteer_army_interaction_desc: "Aid [recipient.GetShortUIName] and [recipient.GetHerHis] [recipient.Custom('GetProvinceConcept')] by providing much needed [army|E]"
+eazbi_patch_send_volunteer_army_interaction_send_name: "$eazbi_patch_send_volunteer_army_interaction$"
+eazbi_patch_send_volunteer_army_interaction_extra_icon: "#italic #bold Military Support#!#!"
+
+eazbi_patch_raise_army_of_engineer_interaction: "Raise Army of Engineer"
+eazbi_patch_raise_army_of_engineer_interaction_desc: "Use your [influence|E] and [gold|E] or [treasury|E] to raise an [army|EU] of Engineer to help defend [actor.GetPrimaryTitle.GetName]"
+eazbi_patch_raise_army_of_engineer_interaction_send_name: "$eazbi_patch_raise_army_of_engineer_interaction$"
+eazbi_patch_raise_army_of_engineer_interaction_extra_icon: "$eazbi_patch_extra_icon_influence_data$"
+
+house_relation_reason_sent_volunteer_desc: "[actor.GetShortUIName|U] Aid [recipient.GetShortUIName] Militarily"
+
+engineer_army_name: "Siege Army of [actor.GetPrimaryTitle.GetName]"
+volunteer_army_name: "Volunteer Army from [actor.GetPrimaryTitle.GetName]"
+sent_volunteer: "Support Militarily"
+
+ALREADY_SENT_VOLUNTEER_WARNING: "@warning_icon! #X You have already sent [army|E] of volunteers to [recipient.GetShortUIName], sending more will #underline override#! the existing [opinion|E] modifier!#!"
+
+TRANSFER_TREASURY_TO_GOLD_INTERACTION_TOOLTIP: "#T Supplement Gold#!\n[Character.GetPlayerInteractionAcceptEffectDescription('transfer_small_treasury_amount_to_gold_interaction')]#!\n\n#i Right-click to transfer [treasury_i]#V 50#!\n #weak If [treasury|E] have more than#! [treasury_i]#V 1000#!\n #weak It will transfer #V 5%#! of [gold|E] total#!"
+
+eazbi_patch_giving_personal_exam: "Offer Private Exam"
+eazbi_patch_giving_personal_exam_desc: "As the [emperor|E] of [actor.GetPrimaryTitle.GetName], [actor.GetShortUIName] will bestow [recipient.GetShortUIName] the chance to do @palace_exam_icon![palace_examination|E] in private"
+eazbi_patch_giving_personal_exam_metropolitan: "Metropolitan Level Exam"
+eazbi_patch_giving_personal_exam_metropolitan_desc: "[recipient.GetShortUIName|U] haven't passed the Metropolitan Exam"
+eazbi_patch_giving_personal_exam_palace: "Palace Level Exam"
+eazbi_patch_giving_personal_exam_palace_desc: "[recipient.GetShortUIName|U] haven't passed the Palace Exam"
+
+eazbi_patch_clean_the_note: "Clean the Notes"
+eazbi_patch_clean_the_note_loc: "[recipient.GetShortUIName|U] has master the lifestyle."
+eazbi_patch_clean_the_note_desc: "[recipient.GetShortUIName|U] have master everything. So now it is time for you to wipe clean everything and relax."
+
+eazbi_patch_ask_to_feudal_interaction: "Denounce [celestial|U] Governance"
+eazbi_patch_ask_to_feudal_interaction_send_name: "With Heaven Blessing"
+eazbi_patch_ask_to_feudal_interaction_desc: "Ask [recipient.GetShortUIName|U] to denounce [recipient.GetGovernment.GetAdjective] [government|E] — to embrace the [feudal_government|E] or [clan_government|E] depends on [recipient.GetShortUIName|U] heritage."
+
+ask_to_feudal_no_valid_government: "[recipient.GetShortUIName|U] #bold does not#! have valid [government|E] types"
+
+eazbi_patch_destroy_noble_family_interaction: "Dismantle Noble Estate"
+eazbi_patch_destroy_noble_family_interaction_desc: "Ask [recipient.GetShortUIName|U] to dismantle their [estate|e]"
+
+eazbi_patch_remove_from_movement: "Rethinking the Future"
+eazbi_patch_remove_from_movement_desc: "Left [actor.Custom('GetMyMovement')] and join [GetSituation('dynastic_cycle').GetTopParticipantGroupByKey( 'undecided_movement' ).GetName] [movement|E]"
+eazbi_patch_remove_from_movement_tooltip: "Left [recipient.Custom('GetMyMovement')] [movement|E] and join [GetSituation('dynastic_cycle').GetTopParticipantGroupByKey( 'undecided_movement' ).GetName] [movement|E]"
+
+eazbi_patch_movement_leader_appointment: "Appoint as Movement Leader"
+eazbi_patch_movement_leader_appointment_desc: "Appoint [recipient.GetShortUIName|U] as the next [movement_leader|E] of [actor.Custom('GetMyMovement')]"
+
+eazbi_patch_movement_pacifism_interaction: "Movement Pacifism"
+eazbi_patch_movement_pacifism_interaction_desc: "Decide if you want to be the candidate for [movement_leader|E] position"
+movement_pacifism_yes: "[recipient.GetShortUIName|U] #bold will not longer#! be consider as the candidate for the next [movement_leader|E] of [recipient.Custom('GetMyMovement')]."
+movement_pacifism_no: "[recipient.GetShortUIName|U] #bold will again#! be consider as the candidate for the next [movement_leader|E] of [recipient.Custom('GetMyMovement')]."
+
+ENTOURAGE_ACCLAIMED_TT: "#T @acclaimed_knight_icon! Entourage Knight#!\nThis character is an [acclaimed_knight|E] so they will always be part of [Character.GetHerHis] [liege|E]'s Entourage\n\n$acclaimed_knight_entourage$"
+
+WIDGET_ACCLAIMED_KNIGHT_TOOLTIP_DESC: "$game_concept_acclaimed_knight_desc$\n\n$acclaimed_knight_entourage$"
+acclaimed_knight_entourage: "#i #weak [Character.GetShortUIName] will always go with [Character.GetHerHis] [liege|E] whenever [Character.GetLiege.GetShortUIName] is going for [travel|E] or attending any [activity|E]. #!#!"

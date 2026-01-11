@@ -1,0 +1,22 @@
+﻿l_english:
+custom_adopt_interaction: "Adopt To House"
+ADOPT_AS_SIBLING: "Adopt as your sibling"
+adopt_interaction_desc: "Adopt [recipient.GetTitledFirstNameNoTooltip] as your [recipient.Custom('GetDaughterSon')] or sibling"
+recipient_secondary_custom_adopt_interaction: "Adopter"
+your_age_compare_to_me_tt: "Your age relative to me: $VALUE|=+0$"
+their_age_compare_to_me_tt: "[secondary_recipient.GetHerHis|U] age relative to me: $VALUE|=+0$"
+your_mother_age_compare_to_me_tt: "Your mom age relative to me: $VALUE|=+0$"
+your_father_age_compare_to_me_tt: "Your dad age relative to me: $VALUE|=+0$"
+adoption_father_passed_away_tt: "As the [house_head|E], you can [adopt|E] anyone as your sibling after your father passed away"
+
+was_adopted_as_sibling: "Was Adopted As Sibling"
+was_adopted_as_sibling_desc_1: "[sibling.GetTitledFirstName] adopted me as their sibling, so now [parent.GetTitledFirstName] will be known as my [parent.GetMotherFather]"
+was_adopted_as_sibling_desc_second_perspective_1: "[sibling.GetTitledFirstName] adopted you as their sibling, so now [parent.GetTitledFirstName] will be known as your [parent.GetMotherFather]"
+was_adopted_as_sibling_desc_third_perspective_1: "[sibling.GetTitledFirstName] adopted [owner.GetFirstName] as their sibling, so now [parent.GetTitledFirstName] will be known as [owner.GetFirstName]'s [parent.GetMotherFather]"
+
+adopted_as_sibling: "Adopted As Sibling"
+adopted_as_sibling_desc_1: "I adopted [child.GetFirstName] as my sibling"
+adopted_as_sibling_desc_second_perspective_1: "you adopted [child.GetFirstName] as your sibling"
+adopted_as_sibling_desc_third_perspective_1: "[owner.GetTitledFirstName] adopted [child.GetFirstName] as [owner.GetHerHis] sibling"
+
+adoptee_leaves_for_sibling_tt: "@alert_icon! #alert_trial [adoptee.GetFirstName] must first [travel|E] to [sibling.GetShortUINamePossessive] court#!"

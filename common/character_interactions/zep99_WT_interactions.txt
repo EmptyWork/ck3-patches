@@ -1,0 +1,180 @@
+﻿WeightToggles_weight_remove_interaction = {
+	category = interaction_category_friendly
+	desc = WeightToggles_weight_remove_interaction_desc
+	
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	hidden = yes # PATCHED BY EAZBI
+	
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+            debug_only = yes # PATCHED BY EAZBI - GONNA COMBINE IT INTO ONE DECISIONS
+			
+			NOT = {
+				scope:recipient = {
+					has_character_flag = WeightToggles_weight_remove_flag
+				}
+			}
+		}
+	}
+	
+	on_accept = {
+		scope:recipient = {
+			add_character_flag = WeightToggles_weight_remove_flag
+		}
+	}
+	auto_accept = yes
+	
+	ai_will_do = 0
+}
+
+WeightToggles_weight_restore_interaction = {
+	category = interaction_category_friendly
+	desc = WeightToggles_weight_restore_interaction_desc
+	
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	hidden = yes # PATCHED BY EAZBI
+	
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+            debug_only = yes # PATCHED BY EAZBI - GONNA COMBINE IT INTO ONE DECISIONS
+			
+			scope:recipient = {
+				has_character_flag = WeightToggles_weight_remove_flag
+			}
+		}
+	}
+	
+	on_accept = {
+		scope:recipient = {
+			remove_character_flag = WeightToggles_weight_remove_flag
+		}
+	}
+	auto_accept = yes
+	
+	ai_will_do = 0
+}
+
+WeightToggles_muscularity_remove_interaction = {
+	category = interaction_category_friendly
+	desc = WeightToggles_muscularity_remove_interaction_desc
+	
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	hidden = yes # PATCHED BY EAZBI
+	
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+            debug_only = yes # PATCHED BY EAZBI - GONNA COMBINE IT INTO ONE DECISIONS
+			
+			NOT = {
+				scope:recipient = {
+					has_character_flag = WeightToggles_muscularity_remove_flag
+				}
+			}
+		}
+	}
+	
+	on_accept = {
+		scope:recipient = {
+			add_character_flag = WeightToggles_muscularity_remove_flag
+		}
+	}
+	auto_accept = yes
+	
+	ai_will_do = 0
+}
+
+WeightToggles_muscularity_restore_interaction = {
+	category = interaction_category_friendly
+	desc = WeightToggles_muscularity_restore_interaction_desc
+	
+	auto_accept = yes
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	hidden = yes # PATCHED BY EAZBI
+	
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+            debug_only = yes # PATCHED BY EAZBI - GONNA COMBINE IT INTO ONE DECISIONS
+			
+			scope:recipient = {
+				has_character_flag = WeightToggles_muscularity_remove_flag
+			}
+		}
+	}
+	
+	on_accept = {
+		scope:recipient = {
+			remove_character_flag = WeightToggles_muscularity_remove_flag
+		}
+	}
+	auto_accept = yes
+	
+	ai_will_do = 0
+}
+
+WeightToggles_pregnancy_remove_interaction = {
+	category = interaction_category_friendly
+	desc = WeightToggles_pregnancy_remove_interaction_desc
+	
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	hidden = yes # PATCHED BY EAZBI
+	
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+            debug_only = yes # PATCHED BY EAZBI - GONNA COMBINE IT INTO ONE DECISIONS
+			
+			NOT = {
+				scope:recipient = {
+					has_character_flag = WeightToggles_pregnancy_remove_flag
+				}
+			}
+		}
+	}
+	
+	on_accept = {
+		scope:recipient = {
+			add_character_flag = WeightToggles_pregnancy_remove_flag
+		}
+	}
+	auto_accept = yes
+	
+	ai_will_do = 0
+}
+
+WeightToggles_pregnancy_restore_interaction = {
+	category = interaction_category_friendly
+	desc = WeightToggles_pregnancy_restore_interaction_desc
+	
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	hidden = yes # PATCHED BY EAZBI
+	
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+            debug_only = yes # PATCHED BY EAZBI - GONNA COMBINE IT INTO ONE DECISIONS
+			
+			scope:recipient = {
+				has_character_flag = WeightToggles_pregnancy_remove_flag
+			}
+		}
+	}
+	
+	on_accept = {
+		scope:recipient = {
+			remove_character_flag = WeightToggles_pregnancy_remove_flag
+		}
+	}
+	auto_accept = yes
+	
+	ai_will_do = 0
+}

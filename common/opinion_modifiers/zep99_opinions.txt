@@ -1,0 +1,4 @@
+﻿sent_volunteer = {
+    monthly_change = 0.25
+    decaying = yes
+}

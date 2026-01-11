@@ -1,0 +1,14 @@
+﻿can_traverse_river = {
+	OR = {
+		culture = {
+			OR = {
+				has_innovation = innovation_longboats
+				has_innovation = innovation_african_canoes
+				has_cultural_parameter = can_travel_along_rivers
+			}
+		}
+		government_has_flag = government_enables_river_travel
+		dynasty ?= { has_dynasty_modifier = fp1_legacy_of_piracy_modifier }
+        has_trait_with_flag = eazbi_patch_trait_enable_river_travel # MODIFIED
+	}
+}

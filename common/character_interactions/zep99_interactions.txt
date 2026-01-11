@@ -1,0 +1,690 @@
+﻿eazbi_patch_weight_remove_interaction = {
+    icon = focus_study
+    category = interaction_category_friendly
+    desc = eazbi_patch_weight_remove_interaction_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+
+            NOT = {
+                scope:recipient = {
+                    has_character_flag = WeightToggles_weight_remove_flag
+                    has_character_flag = WeightToggles_muscularity_remove_flag
+                    has_character_flag = WeightToggles_pregnancy_remove_flag
+                }
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            add_prestige = {
+                value = give_treasury_value
+                multiply = -1.2
+            }
+        }
+        scope:recipient = {
+            add_character_flag = WeightToggles_weight_remove_flag
+            add_character_flag = WeightToggles_muscularity_remove_flag
+            add_character_flag = WeightToggles_pregnancy_remove_flag
+
+            add_prestige = {
+                value = give_treasury_value
+                multiply = 1.2
+            }
+        }
+    }
+    auto_accept = yes
+
+    ai_will_do = 0
+}
+
+eazbi_patch_weight_restore_interaction = {
+    icon = focus_study
+    category = interaction_category_friendly
+    desc = eazbi_patch_weight_restore_interaction_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+
+            scope:recipient = {
+                has_character_flag = WeightToggles_weight_remove_flag
+                has_character_flag = WeightToggles_muscularity_remove_flag
+                has_character_flag = WeightToggles_pregnancy_remove_flag
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            add_prestige = {
+                value = give_treasury_value
+                multiply = -1.2
+            }
+        }
+
+        scope:recipient = {
+            remove_character_flag = WeightToggles_weight_remove_flag
+            remove_character_flag = WeightToggles_muscularity_remove_flag
+            remove_character_flag = WeightToggles_pregnancy_remove_flag
+
+            add_prestige = {
+                value = give_treasury_value
+                multiply = 1.2
+            }
+        }
+    }
+    auto_accept = yes
+
+    ai_will_do = 0
+}
+
+eazbi_patch_give_mandate_of_piracy_interaction = {
+    category = interaction_category_friendly
+    icon = icon_scheme_convert_to_witchcraft
+    desc = eazbi_patch_give_mandate_of_piracy_interaction_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+
+    ai_will_do = 0
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+
+            scope:recipient = {
+                has_trait = content_with_life
+                NOT = {
+                    has_trait = mandate_of_piracy
+                }
+            }
+        }
+    }
+
+    on_accept = {
+        scope:recipient = {
+            add_trait = mandate_of_piracy
+        }
+    }
+
+}
+
+eazbi_patch_give_inspiring_piracy_interaction = {
+    category = interaction_category_friendly
+    icon = inspiring_piracy
+    desc = eazbi_patch_give_inspiring_piracy_interaction_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+    should_use_extra_icon = {
+        scope:actor = { has_trait = mandate_of_piracy }
+    }
+    extra_icon = "gfx/interface/icons/traits/mandate_of_piracy.dds"
+    ai_will_do = 0
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+            has_trait = mandate_of_piracy
+
+            scope:recipient = {
+                NOT = {
+                    has_trait = mandate_of_piracy
+                    has_trait = inspiring_piracy
+                }
+            }
+        }
+    }
+
+    on_accept = {
+        every_living_character = {
+            limit = {
+                has_character_flag = insipired_for_piracy
+            }
+            remove_character_flag = insipired_for_piracy
+            remove_trait = inspiring_piracy
+        }
+        scope:recipient = {
+            add_character_flag = insipired_for_piracy
+            add_trait = inspiring_piracy
+        }
+    }
+
+}
+
+cheat_mark_for_edit_interaction = {
+    interface_priority = 300
+    category = interaction_category_hostile
+    icon = icon_hostile
+    use_diplomatic_range = no
+    ignores_pending_interaction_block = yes
+    common_interaction = yes
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+        }
+    }
+
+    send_option = {
+        flag = character
+        localization = advcm_mark_character
+    }
+    send_option = {
+        flag = vassals
+        localization = advcm_mark_vassals
+    }
+    send_option = {
+        flag = courtiers
+        localization = advcm_mark_courtiers
+    }
+    send_option = {
+        flag = councillors
+        localization = advcm_mark_councillors
+    }
+    send_option = {
+        flag = house
+        localization = advcm_mark_house
+    }
+    send_option = {
+        flag = dynasty
+        localization = advcm_mark_dynasty
+    }
+
+    on_accept = {
+        scope:recipient = {
+            if = {
+                limit = {scope:character = yes}
+
+                add_character_flag = marked_for_edit
+                add_to_global_variable_list = { name = marked_characters target = this }
+            }
+
+            if = {
+                limit = {scope:vassals = yes}
+
+                every_vassal = {
+                    add_character_flag = marked_for_edit
+                    add_to_global_variable_list = { name = marked_characters target = this }
+                }
+            }
+
+            if = {
+                limit = {scope:courtiers = yes}
+
+                every_courtier = {
+                    add_character_flag = marked_for_edit
+                    add_to_global_variable_list = { name = marked_characters target = this }
+                }
+            }
+
+            if = {
+                limit = {scope:councillors = yes}
+
+                every_councillor = {
+                    add_character_flag = marked_for_edit
+                    add_to_global_variable_list = { name = marked_characters target = this }
+                }
+            }
+
+            if = {
+                limit = {scope:house = yes}
+
+                scope:recipient.house = {
+                    every_house_member = {
+                        add_character_flag = marked_for_edit
+                        add_to_global_variable_list = { name = marked_characters target = this }
+                    }
+                }
+            }
+
+            if = {
+                limit = {scope:dynasty = yes}
+
+                scope:recipient.dynasty = {
+                    every_dynasty_member = {
+                        add_character_flag = marked_for_edit
+                        add_to_global_variable_list = { name = marked_characters target = this }
+                    }
+                }
+            }
+
+        }
+    }
+
+    auto_accept = yes
+}
+
+eazbi_patch_give_immortal_celibate_interaction = {
+    category = interaction_category_friendly
+    icon = immortal_celibate
+    desc = eazbi_patch_give_immortal_celibate_interaction_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+
+    ai_will_do = 0
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+
+            scope:recipient = {
+                has_trait = immortal
+            }
+        }
+    }
+
+    on_accept = {
+        scope:recipient = {
+            add_trait = immortal_celibate
+            if = {
+                limit = {
+                    # scope:actor != scope:recipient
+                    has_trait = celibate
+                }
+                remove_trait = celibate
+            }
+            remove_trait = immortal
+        }
+    }
+}
+
+eazbi_patch_remove_immortal_celibate_interaction = {
+    category = interaction_category_friendly
+    icon = immortal_celibate_cancel
+    desc = eazbi_patch_remove_immortal_celibate_interaction_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+    auto_accept = yes
+
+    ai_will_do = 0
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+
+            scope:recipient = {
+                has_trait = immortal_celibate
+            }
+        }
+    }
+
+    on_accept = {
+        scope:recipient = {
+            add_trait = immortal
+            # if = {
+            #     limit = {
+            #         scope:actor = scope:recipient
+            #         NOT = { has_trait = celibate }
+            #     }
+            #     add_trait = celibate
+            # }
+            remove_trait = immortal_celibate
+        }
+    }
+}
+
+transfer_small_treasury_amount_to_gold_interaction = {
+    common_interaction = yes
+    category = interaction_category_friendly
+    desc = transfer_treasury_amount_to_gold_interaction_desc
+    icon = treasury
+    hidden = yes
+
+    ai_targets = {
+        ai_recipients = self
+    }
+
+    is_shown = {
+        scope:recipient = scope:actor
+    }
+
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            has_treasury = yes
+            treasury > 10
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            remove_long_term_treasury = 10
+        }
+        scope:recipient = {
+            add_short_term_gold = 10
+        }
+        scope:actor = {
+            if = {
+                limit = {
+                    has_trait = greedy
+                }
+                custom_description_no_bullet = {
+                    text = transfer_treasury_because_you_are_greedy
+                }
+                add_stress = 1
+            }
+            if = {
+                limit = {
+                    has_trait = generous
+                }
+                custom_description_no_bullet = {
+                    text = transfer_treasury_because_you_are_generous
+                }
+                add_stress = -1
+            }
+        }
+    }
+
+    ai_frequency_by_tier = {
+        barony = 0
+        county = 1
+        duchy = 1
+        kingdom = 1
+        empire = 1
+        hegemony = 1
+    }
+    ai_potential = {
+        has_treasury = yes
+        gold > medium_gold_value
+    }
+
+    ai_will_do = {
+        base = 0
+        modifier = {
+            add = 100
+            scope:actor = {
+                NOT = { has_trait = greedy }
+                treasury < major_gold_value
+            }
+        }
+        modifier = {
+            add = 100
+            scope:actor = {
+                treasury < 0
+            }
+        }
+    }
+}
+
+transfer_large_treasury_amount_to_gold_interaction = {
+    common_interaction = yes
+    category = interaction_category_friendly
+    desc = transfer_treasury_amount_to_gold_interaction_desc
+    icon = treasury
+    hidden = yes
+
+    ai_targets = {
+        ai_recipients = self
+    }
+
+    is_shown = {
+        scope:recipient = scope:actor
+    }
+
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            has_treasury = yes
+            treasury > 50
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            set_local_variable = {
+                name = tenthpercentoftotal
+                value = {
+                    value = treasury
+                    multiply = 0.1
+                    max = 4000
+                    min = 50
+                }
+            }
+            if = {
+                limit = {
+                    treasury > 1000
+                }
+                remove_long_term_treasury = local_var:tenthpercentoftotal
+            }
+            else = {
+                remove_long_term_treasury = 50
+            }
+        }
+        scope:recipient = {
+            if = {
+                limit = {
+                    treasury > 1000
+                }
+                add_short_term_gold = local_var:tenthpercentoftotal
+            }
+            else ={
+                add_short_term_gold = 50
+            }
+        }
+        scope:actor = {
+            if = {
+                limit = {
+                    has_trait = greedy
+                }
+                custom_description_no_bullet = {
+                    text = transfer_treasury_because_you_are_greedy
+                }
+                add_stress = 1
+            }
+            if = {
+                limit = {
+                    has_trait = generous
+                }
+                custom_description_no_bullet = {
+                    text = transfer_treasury_because_you_are_generous
+                }
+                add_stress = -1
+            }
+        }
+    }
+
+    ai_frequency_by_tier = {
+        barony = 0
+        county = 1
+        duchy = 1
+        kingdom = 1
+        empire = 1
+        hegemony = 1
+    }
+    ai_potential = {
+        has_treasury = yes
+        gold > major_gold_value
+    }
+
+    ai_will_do = {
+        base = 0
+        modifier = {
+            add = 100
+            scope:actor = {
+                NOT = { has_trait = greedy }
+                treasury < major_gold_value
+            }
+        }
+        modifier = {
+            add = 100
+            scope:actor = {
+                treasury < 0
+            }
+        }
+    }
+}
+
+eazbi_patch_giving_personal_exam = {
+    icon = mentor
+    category = interaction_category_friendly
+    desc = eazbi_patch_giving_personal_exam_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+            highest_held_title_tier >= tier_empire
+        }
+        # scope:recipient != scope:actor
+        scope:recipient.top_liege = scope:actor.top_liege
+        scope:recipient = {
+            OR = { 
+                NOT = { has_character_flag = passed_metropolitan_exam }
+                NOT = { has_character_flag = passed_palace_exam }
+            }
+        }
+    }
+    send_option = {
+        #icon = "gfx/interface/icons/character_interactions/icon_dispute_border.dds"
+        flag = metropolitan
+        is_valid = {
+            custom_tooltip = {
+                text = eazbi_patch_giving_personal_exam_metropolitan_desc
+                trigger_if = {
+                    scope:recipient = { NOT = { has_character_flag = passed_metropolitan_exam } }
+                }
+            }
+        }
+        localization = eazbi_patch_giving_personal_exam_metropolitan
+    }
+    send_option = {
+        # icon = "gfx/interface/icons/character_interactions/icon_dispute_border.dds"
+        flag = palace
+        is_valid = {
+            custom_tooltip = {
+                text = eazbi_patch_giving_personal_exam_palace_desc
+                trigger_if = {
+                    scope:recipient = {
+                        AND = {
+                            has_character_flag = passed_metropolitan_exam
+                            NOT = {
+                                has_character_flag = passed_palace_exam
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        localization = eazbi_patch_giving_personal_exam_palace
+    }
+
+
+    on_accept = {
+        scope:actor = {
+            add_prestige = {
+                value = give_treasury_value
+                multiply = -1.2
+            }
+        }
+        if = {
+            limit = {
+                always = scope:metropolitan
+            }
+            scope:recipient = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_character_flag = passed_provincial_exam
+                        }
+                    }
+                    add_character_flag = passed_provincial_exam
+                    add_character_modifier = tgp_bypassed_provincial_exam_modifier
+                }
+                add_character_flag = passed_metropolitan_exam
+                add_character_modifier = {
+                    modifier = tgp_passed_metropolitan_exam_modifier
+                }
+
+                create_character_memory = {
+                    type = passed_metropolitan_exam_memory
+                }
+
+
+                change_merit = 500
+
+                add_prestige = {
+                    value = give_treasury_value
+                    multiply = 1.2
+                }
+            }
+        }
+        else = {
+            scope:recipient = {
+                add_character_flag = passed_palace_exam
+                if = {
+                    limit = {
+                        NOT = { is_spouse_of = scope:actor }
+                    }
+                    add_character_modifier = {
+                        modifier = tgp_passed_palace_exam_modifier
+                    }
+                }
+                else = {
+                    add_character_modifier = {
+                        modifier = eazbi_patch_passed_palace_exam_spouse_modifier
+                    }
+                }
+                create_character_memory = {
+                    type = passed_palace_exam_memory
+                }
+
+                change_merit = 1500
+
+                add_prestige = {
+                    value = give_treasury_value
+                    multiply = 1.2
+                }
+            }
+        }
+
+    }
+    auto_accept = yes
+
+    ai_will_do = 0
+}
+
+eazbi_patch_clean_the_note = {
+    icon = tgp_send_to_childrens_examination_interaction
+    category = interaction_category_friendly
+    desc = eazbi_patch_clean_the_note_desc
+
+    use_diplomatic_range = yes
+    ignores_pending_interaction_block = yes
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+            NOT = { has_trait = content_with_life }
+        }
+
+        scope:recipient = scope:actor
+    }
+
+    on_accept = {
+        scope:recipient = {
+            custom_tooltip = {
+                text = eazbi_patch_clean_the_note_loc
+                add_wanderer_lifestyle_perk_points = -2
+                add_diplomacy_lifestyle_perk_points = -2
+                add_martial_lifestyle_perk_points = -2
+                add_stewardship_lifestyle_perk_points = -2
+                add_intrigue_lifestyle_perk_points = -2
+                add_learning_lifestyle_perk_points = -2
+            }
+        }
+    }
+    auto_accept = yes
+
+    ai_will_do = 0
+}

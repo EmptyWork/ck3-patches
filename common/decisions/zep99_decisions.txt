@@ -1,0 +1,295 @@
+﻿satisfied_with_life = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/tgp_poet.dds"
+    }
+    desc = satisfied_with_life_desc
+    selection_tooltip = satisfied_with_life_tooltip
+    decision_group_type = adventurer_minor
+    is_shown = {
+        is_ruler = yes
+        OR = {
+            is_immortal = yes
+            has_trait = celibate
+        }
+        NOT = { has_trait = content_with_life }
+        is_ai = no
+    }
+    is_valid = {
+        is_at_war = false
+        prestige_level >= 3
+        piety_level >= 3
+        NOT = { has_trait = content_with_life }
+        OR = {
+            custom_tooltip = {
+                text = character_is_an_immortal
+                is_immortal = yes
+            }
+            custom_tooltip = {
+                text = character_has_mastered_diplomacy
+                AND = {
+                    has_trait = diplomat
+                    has_trait = august
+                    has_trait = family_first
+                }
+            }
+            custom_tooltip = {
+                text = character_has_mastered_martial
+                AND = {
+                    has_trait = strategist
+                    has_trait = overseer
+                    has_trait = gallant
+                }
+            }
+            custom_tooltip = {
+                text = character_has_mastered_stewardship
+                AND = {
+                    has_trait = avaricious
+                    has_trait = architect
+                    has_trait = administrator
+                }
+            }
+            custom_tooltip = {
+                text = character_has_mastered_intrigue
+                AND = {
+                    has_trait = seducer
+                    has_trait = schemer
+                    has_trait = torturer
+                }
+            }
+            custom_tooltip = {
+                text = character_has_mastered_learning
+                has_trait = whole_of_body
+                has_trait = scholar
+                has_trait = theologian
+            }
+        }
+    }
+    cooldown = { days = 0 }
+    cost = { prestige = 25 }
+    effect = {
+        add_trait = content_with_life
+    }
+    ai_check_interval = 0
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}
+
+rekindle_ambition = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/tgp_poet.dds"
+    }
+    desc = rekindle_ambition_desc
+    selection_tooltip = rekindle_ambition_tooltip
+    decision_group_type = adventurer_minor
+    is_shown = {
+        is_ruler = yes
+        OR = {
+            is_immortal = yes
+            has_trait = celibate
+        }
+        has_trait = content_with_life
+        is_ai = no
+    }
+    is_valid = {
+        OR = {
+            has_trait = celibate
+            has_trait = content_with_life
+        }
+    }
+    cooldown = {
+        days = 0
+    }
+    cost = { prestige = 25 }
+    effect = {
+        remove_trait = content_with_life
+    }
+    ai_check_interval = 0
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}
+
+life_of_poverty = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/ep3_cerimonial_decision.dds"
+    }
+    desc = life_of_poverty_desc
+    selection_tooltip = life_of_poverty_tooltip
+    decision_group_type = adventurer_minor
+    is_shown = {
+        is_ruler = yes
+        has_trait = content_with_life
+        NOT = { has_trait = life_of_donation }
+        is_ai = no
+    }
+    is_valid = {
+        is_at_war = false
+        prestige_level >= 3
+        piety_level >= 3
+        has_trait = content_with_life
+        NOT = { has_trait = life_of_donation }
+        custom_tooltip = {
+            text = character_has_mastered_stewardship_partial
+            OR = {
+                has_trait = avaricious
+                has_trait = architect
+                has_trait = administrator
+            }
+        }
+    }
+    cooldown = { days = 0 }
+    cost = {
+        prestige = 25
+        piety = 25
+    }
+    effect = {
+        add_trait = life_of_donation
+        piety = 25
+        prestige = 25
+    }
+    ai_check_interval = 0
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}
+
+end_of_promise = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/ep3_cerimonial_decision.dds"
+    }
+    desc = end_of_promise_desc
+    selection_tooltip = end_of_promise_tooltip
+    decision_group_type = adventurer_minor
+    is_shown = {
+        is_ruler = yes
+        has_trait = life_of_donation
+        has_trait = content_with_life
+        is_ai = no
+    }
+    is_valid = {
+        has_trait = life_of_donation
+        has_trait = content_with_life
+    }
+    cooldown = {
+        days = 0
+    }
+    cost = {
+        piety = 1500
+        prestige = 1500
+    }
+    effect = {
+        remove_trait = life_of_donation
+    }
+    ai_check_interval = 0
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}
+
+focus_on_aspect = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/fp2_decision_struggle_hostility.dds"
+    }
+    sort_order = 101
+    decision_group_type = adventurer_minor
+
+    is_shown = {
+        is_ai = no
+        has_trait = mandate_of_piracy
+    }
+
+    desc = focus_on_aspect_desc
+
+    widget = {
+        gui = "decision_view_widget_option_list_generic"
+        controller = decision_option_list_controller
+        decision_to_second_step_button = "focus_on_aspect_button"
+        show_from_start = yes
+
+        item = {
+            value = mercy
+            current_description = focus_on_aspect_mercy_desc
+            localization = {
+                first_valid = {
+                    triggered_desc = {
+                        trigger = {
+                            NOT = { has_character_modifier = mercy_army_modifier }
+                        }
+                        desc = focus_on_aspect_mercy
+                    }
+                    desc = remove_focus_on_aspect_mercy
+                }
+            }
+            icon = "gfx/interface/icons/icon_banner.dds"
+        }
+        
+        item = {
+            value = diplomat
+            current_description = focus_on_aspect_diplomat_desc
+            localization = {
+                first_valid = {
+                    triggered_desc = {
+                        trigger = {
+                            NOT = { has_character_modifier = diplomat_modifier }
+                        }
+                        desc = focus_on_aspect_diplomat
+                    }
+                    desc = remove_focus_on_aspect_diplomat
+                }
+            }
+            icon = "gfx/interface/icons/icon_domain.dds"
+        }
+    }
+
+    effect = {
+        if = {
+            limit = {
+                scope:mercy = yes
+            }
+            if = {
+                limit = {
+                    has_character_modifier = mercy_army_modifier
+                }
+                remove_character_modifier = mercy_army_modifier
+            }
+            else = {
+                add_character_modifier = mercy_army_modifier
+            }
+        }
+        else_if = {
+            limit = {
+                scope:diplomat = yes
+            }
+            if = {
+                limit = {
+                    has_character_modifier = diplomat_modifier
+                }
+                remove_character_modifier = diplomat_modifier
+            }
+            else = {
+                add_character_modifier = diplomat_modifier
+            }
+        }
+    }
+    
+    ai_check_interval = 0
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}

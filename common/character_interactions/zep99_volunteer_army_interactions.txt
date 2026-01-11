@@ -1,0 +1,486 @@
+﻿# Send Treasury
+eazbi_patch_send_volunteer_army_interaction = {
+    icon = request_recognition
+    category = interaction_category_diplomacy
+    send_name = eazbi_patch_send_volunteer_army_interaction_send_name
+    desc = eazbi_patch_send_volunteer_army_interaction_desc
+    #notification_text = celestial_give_treasury_interaction_recipient_desc
+    common_interaction = yes
+    should_use_extra_icon = {
+        always = yes
+    }
+    extra_icon = "gfx/interface/icons/character_interactions/icon_imperial_treasury.dds"
+    filter_tags = { dynastic_cycle }
+
+    interface_priority = 62
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+        }
+        scope:recipient = {
+            # has_treasury = yes
+            this != scope:actor
+            # top_liege = scope:actor.top_liege
+        }
+    }
+
+    is_valid = {
+    }
+
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            gold >= give_treasury_value
+            NOT = { is_at_war_with = scope:recipient }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            # Let the player know they won't get additional opinion
+            if = {
+                limit = {
+                    scope:recipient = {
+                        has_opinion_modifier = {
+                            target = scope:actor
+                            modifier = sent_volunteer
+                        }
+                    }
+                }
+                custom_tooltip = ALREADY_SENT_VOLUNTEER_WARNING
+            }
+
+            send_interface_toast = {
+                type = event_toast_effect_good
+                title = celestial_give_treasury_interaction
+                right_icon = scope:recipient
+
+                scope:actor = {
+                    if = {
+                        limit = {
+                            AND = {
+                                has_treasury = yes
+                                treasury >= gold
+                            }
+                        }
+                        remove_short_term_treasury = {
+                            value = give_treasury_value
+                            multiply = 1.5
+                        }
+                    }
+
+                    else = {
+                        remove_short_term_gold = {
+                            value = give_treasury_value
+                            multiply = 2
+                        }
+                    }
+                    if = {
+                        limit = {
+                            government_has_flag = government_has_influence
+                        }
+                        change_influence = 20
+                    }
+                }
+                scope:recipient = {
+                    if = {
+                        limit = {
+                            scope:actor.culture = {
+                                has_innovation = innovation_catapult
+                                NOT = {
+                                    has_innovation = innovation_mangonel
+                                    has_innovation = innovation_trebuchet
+                                    has_cultural_parameter = unlock_late_medieval_gunpowder_units
+                                }
+                            }
+                        }
+                        spawn_army = {
+                            levies = {
+                                value = give_treasury_value
+                                multiply = 1
+                                min = 100
+                            }
+                            men_at_arms = {
+                                type = light_footmen
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.4
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = house_guard
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.2
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = bowmen
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.2
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = ballista
+                                men = 10
+                            }
+                            location = scope:recipient.location
+
+                            inheritable = no
+
+                            name = volunteer_army_name
+                        }
+                    }
+
+                    else_if = {
+                        limit = {
+                            scope:actor.culture = {
+                                has_innovation = innovation_catapult
+                                has_innovation = innovation_mangonel
+                                NOT = {
+                                    has_innovation = innovation_trebuchet
+                                    has_cultural_parameter = unlock_late_medieval_gunpowder_units
+                                }
+                            }
+                        }
+                        spawn_army = {
+                            levies = {
+                                value = give_treasury_value
+                                multiply = 0.5
+                                min = 100
+                            }
+                            men_at_arms = {
+                                type = light_footmen
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.2
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = house_guard
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.1
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = bowmen
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.1
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = cloud_ladder
+                                men = 10
+                            }
+                            location = scope:recipient.location
+
+                            inheritable = no
+
+                            name = volunteer_army_name
+                        }
+
+                    }
+
+                    else_if = {
+                        limit = {
+                            scope:actor.culture = {
+                                has_innovation = innovation_catapult
+                                has_innovation = innovation_mangonel
+                                has_innovation = innovation_trebuchet
+                                NOT = {
+                                    has_cultural_parameter = unlock_late_medieval_gunpowder_units
+                                }
+                            }
+                        }
+                        spawn_army = {
+                            levies = {
+                                value = give_treasury_value
+                                multiply = 0.5
+                                min = 100
+                            }
+                            men_at_arms = {
+                                type = light_footmen
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.2
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = house_guard
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.1
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = bowmen
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.1
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = siege_tower
+                                men = 10
+                            }
+                            location = scope:recipient.location
+
+                            inheritable = no
+
+                            name = volunteer_army_name
+                        }
+                    }
+
+                    else = {
+                        spawn_army = {
+                            levies = {
+                                value = give_treasury_value
+                                multiply = 0.5
+                                min = 100
+                            }
+                            men_at_arms = {
+                                type = light_footmen
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.2
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = house_guard
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.1
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = bowmen
+                                men = {
+                                    value = give_treasury_value
+                                    multiply = 0.1
+                                    min = 50
+                                }
+                            }
+                            men_at_arms = {
+                                type = cannon
+                                men = 10
+                            }
+                            location = scope:recipient.location
+
+                            inheritable = no
+
+                            name = volunteer_army_name
+                        }
+                    }
+                }
+            }
+
+            scope:recipient = {
+                add_opinion = {
+                    target = scope:actor
+                    modifier = sent_volunteer
+                    opinion = 20
+                }
+            }
+            scope:recipient.house = {
+                change_house_relation_effect = {
+                    HOUSE = scope:actor.house
+                    VALUE = house_relation_improve_medium_value
+                    REASON = sent_volunteer
+                    CHAR = scope:actor
+                    TARGET_CHAR = scope:recipient
+                    TITLE = scope:dummy_gender
+                }
+            }
+        }
+    }
+
+    auto_accept = yes
+}
+
+eazbi_patch_raise_army_of_engineer_interaction = {
+    icon = icon_soldier_survivor
+    category = interaction_category_diplomacy
+    send_name = eazbi_patch_raise_army_of_engineer_interaction_send_name
+    desc = eazbi_patch_raise_army_of_engineer_interaction_desc
+    should_use_extra_icon = {
+        always = yes
+    }
+    extra_icon = "gfx/interface/icons/character_interactions/icon_influence_01.dds"
+    filter_tags = { dynastic_cycle }
+
+    interface_priority = 62
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+        }
+        scope:actor = scope:recipient
+    }
+
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            gold >= give_treasury_value
+            influence >= 1000
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            send_interface_toast = {
+                type = event_toast_effect_good
+                title = eazbi_patch_raise_army_of_engineer_interaction
+                right_icon = scope:actor
+
+                scope:actor = {
+                    if = {
+                        limit = {
+                            AND = {
+                                has_treasury = yes
+                                treasury >= gold
+                            }
+                        }
+                        remove_short_term_treasury = {
+                            value = give_treasury_value
+                            multiply = 1.5
+                        }
+                    }
+
+                    else = {
+                        remove_short_term_gold = {
+                            value = give_treasury_value
+                            multiply = 2
+                        }
+                    }
+
+                    if = {
+                        limit = {
+                            government_has_flag = government_has_influence
+                        }
+                        change_influence = -1000
+                    }
+                }
+
+                scope:recipient = {
+                    if = {
+                        limit = {
+                            scope:actor.culture = {
+                                has_innovation = innovation_catapult
+                                NOT = {
+                                    has_innovation = innovation_mangonel
+                                    has_innovation = innovation_trebuchet
+                                    has_cultural_parameter = unlock_late_medieval_gunpowder_units
+                                }
+                            }
+                        }
+                        spawn_army = {
+                            men_at_arms = {
+                                type = house_guard
+                                stacks = 1
+                            }
+                            men_at_arms = {
+                                type = ballista
+                                stacks = 1
+                            }
+                            location = scope:recipient.location
+
+                            inheritable = no
+
+                            name = engineer_army_name
+                        }
+                    }
+
+                    else_if = {
+                        limit = {
+                            scope:actor.culture = {
+                                has_innovation = innovation_catapult
+                                has_innovation = innovation_mangonel
+                                NOT = {
+                                    has_innovation = innovation_trebuchet
+                                    has_cultural_parameter = unlock_late_medieval_gunpowder_units
+                                }
+                            }
+                        }
+                        spawn_army = {
+                            men_at_arms = {
+                                type = house_guard
+                                stacks = 1
+                            }
+                            men_at_arms = {
+                                type = cloud_ladder
+                                stacks = 1
+                            }
+                            location = scope:recipient.location
+
+                            inheritable = no
+
+                            name = engineer_army_name
+                        }
+
+                    }
+
+                    else_if = {
+                        limit = {
+                            scope:actor.culture = {
+                                has_innovation = innovation_catapult
+                                has_innovation = innovation_mangonel
+                                has_innovation = innovation_trebuchet
+                                NOT = {
+                                    has_cultural_parameter = unlock_late_medieval_gunpowder_units
+                                }
+                            }
+                        }
+                        spawn_army = {
+                            men_at_arms = {
+                                type = house_guard
+                                stacks = 1
+                            }
+                            men_at_arms = {
+                                type = siege_tower
+                                stacks = 1
+                            }
+                            location = scope:recipient.location
+
+                            inheritable = no
+
+                            name = engineer_army_name
+                        }
+                    }
+
+                    else = {
+                        spawn_army = {
+                            men_at_arms = {
+                                type = house_guard
+                                stacks = 1
+                            }
+                            men_at_arms = {
+                                type = cannon
+                                stacks = 1
+                            }
+                            location = scope:recipient.location
+
+                            inheritable = no
+
+                            name = engineer_army_name
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    auto_accept = yes
+}

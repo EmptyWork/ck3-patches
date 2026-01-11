@@ -1,0 +1,55 @@
+﻿was_adopted_as_sibling = {
+	categories = { positive family }
+	icon = "birth.dds"
+	description = {
+		random_valid = {
+			desc = was_adopted_as_sibling_desc_1
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = was_adopted_as_sibling_desc_second_perspective_1
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = was_adopted_as_sibling_desc_third_perspective_1
+		}
+	}
+
+	participants = { parent sibling }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+adopted_as_sibling = {
+	categories = { positive family }
+	icon = "birth.dds"
+	description = {
+		random_valid = {
+			desc = adopted_as_sibling_desc_1
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = adopted_as_sibling_desc_second_perspective_1
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = adopted_as_sibling_desc_third_perspective_1
+		}
+	}
+
+	participants = { child parent }
+
+	duration = {
+		years = memory_default_duration
+	}
+}

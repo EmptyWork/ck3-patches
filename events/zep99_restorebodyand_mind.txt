@@ -1,0 +1,14 @@
+﻿namespace = zep_restorebody
+zep_restorebody.1 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        OR = {
+            has_trait = immortal
+            has_trait = immortal_celibate
+        }
+    }
+    immediate = {
+        zep_restorebody_effect = yes
+    }
+}

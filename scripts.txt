@@ -1,0 +1,1 @@
+effect every_ruler = { if = { limit = { title:k_nubia.holder = this } create_story = story_conqueror } }

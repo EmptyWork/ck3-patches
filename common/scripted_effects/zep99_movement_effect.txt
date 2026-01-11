@@ -1,0 +1,14 @@
+﻿update_movement_leader_effect = {
+    ordered_situation_group_participant = {
+        limit = {
+            NOT = {has_character_modifier = movement_pacifist_modifier}
+        }
+        order_by = var:movement_power # just set the character with highest movement_power
+        scope:situation_participant_group = {
+            set_variable = {
+                name = movement_leader
+                value = prev
+            }
+        }
+    }
+}

@@ -1,0 +1,59 @@
+﻿l_english:
+trait_mandate_of_piracy: "Mandate of Piracy"
+trait_mandate_of_piracy_desc: "Descended from a seafaring legacy, this character rule the waves and dominate their coastal rivals."
+
+trait_inspiring_piracy: "Inspiring Piracy"
+trait_inspiring_piracy_desc: "This character will do some raids"
+
+trait_content_with_life: "Content with Life"
+trait_content_with_life_desc: "Having mastered their pursuits, this character now embrace a life of peace and quiet satisfaction."
+
+trait_life_of_donation: "Life of Donation"
+trait_life_of_donation_desc: "This character give generously, devoting much of their income to aid the poor and support the needy."
+
+trait_immortal_celibate: "Immortal #weak (Celibate) #!"
+
+TRAIT_FLAG_DESC_eazbi_patch_trait_enable_raiding_without_restrictions: "Can [raid|E] regardless of [government|E] types\nUnlocks Advanture and Capture [raid_intents|E]"
+TRAIT_FLAG_DESC_eazbi_patch_trait_enable_river_travel: "Can [raid|E] overseas & sail in Major Rivers"
+TRAIT_FLAG_DESC_eazbi_patch_allow_give_inspiration: "Unlocks the [interaction|E] to give [GetTrait('inspiring_piracy').GetName( GetNullCharacter )]"
+
+CHARACTER_WINDOW_MORE_TRAITS_TT: "#bold Traits#!\nGet detail information regarding the [traits|E] and [modifiers|E] for [Character.GetShortUINameNoTooltip]\n\n#weak Show all of your [traits|E] and [modifiers|E]#!"
+
+eazbi_patch_passed_palace_exam_spouse_modifier: "Passed Palace Examination #weak (Spouse) #!"
+imperial_favor_modifier: "Imperial Favor"
+imperial_favor_modifier_desc: "This character is being financially supported by their [liege|E] or [suzerain|E]."
+movement_pacifist_modifier: "Movement Pacifism"
+movement_pacifist_modifier_desc: "This Character has temporary asked to be not appoint as the movement leader."
+
+personal_focus_remove_notif: "#italic Can be removed with the #V Personal Focus#! [decision|E]#!"
+
+mercy_army_modifier: "Personal Focus: Pacifism Army"
+mercy_army_modifier_desc: "$personal_focus_remove_notif$"
+
+diplomat_modifier: "Personal Focus: Diplomat"
+diplomat_modifier_desc: "$personal_focus_remove_notif$"
+
+ACCOLADES_LIMIT:1 "Accolades: #V [Character.GetNumActiveAccolades]/[Character.GetNumAccoladeSlots]#!"
+MET_AT_ARMS_VIEW_LIMIT:1 "$BANNER_MEN_AT_ARMS_LABEL$ #V [MilitaryView.GetMAACountAndCapString]#!"
+
+house_head_is_an_immortal: "[house_head|E] is an [GetTrait('immortal').GetName( GetNullCharacter )]"
+house_member_is_an_immortal: "Living [house|E] Members with [GetTrait('immortal').GetName( GetNullCharacter )] [trait|E]"
+
+character_is_an_immortal: "You are an [GetTrait('immortal').GetName( GetNullCharacter )]"
+
+character_has_mastered_diplomacy: "You have mastered the [diplomacy_lifestyle|E], which include becomes a [GetTrait('diplomat').GetName( GetPlayer )], an [GetTrait('august').GetName( GetPlayer )], and a [GetTrait('family_first').GetName( GetPlayer )]"
+character_has_mastered_martial: "You have mastered the [martial_lifestyle|E], which include becomes a [GetTrait('strategist').GetName( GetPlayer )], a [GetTrait('overseer').GetName( GetPlayer )], and a [GetTrait('gallant').GetName( GetPlayer )]"
+character_has_mastered_stewardship: "You have mastered the [stewardship_lifestyle|E], which include becomes an [GetTrait('avaricious').GetName( GetPlayer )], an [GetTrait('architect').GetName( GetPlayer )], and an [GetTrait('administrator').GetName( GetPlayer )]"
+character_has_mastered_intrigue: "You have mastered the [intrigue_lifestyle|E], which include becomes a [GetTrait('schemer').GetName( GetPlayer )], a [GetTrait('seducer').GetName( GetPlayer )], and a [GetTrait('torturer').GetName( GetPlayer )]"
+character_has_mastered_learning: "You have mastered one of the skills from the [learning_lifestyle|E]"
+character_has_mastered_stewardship_partial: "You have mastered one of the skills from the [stewardship_lifestyle|E]"
+is_an_immortal: "[GetTrait('immortal').GetName( GetNullCharacter )]"
+
+subject_modify_tributary_contract_interaction_extra_icon:0 "$hook_extra_icon$"
+
+eazbi_patch_make_tributary_cb: "$make_tributary_cb$ $weak_imo$"
+EAZBI_PATCH_MAKE_TRIBUTARY_CB_NAME: "$MAKE_TRIBUTARY_CB_NAME$ $weak_imo$"
+
+eazbi_patch_flowery_war_cb: "$flowery_war_cb$ $weak_imo$"
+
+weak_imo: "#weak (Immortal)#!"

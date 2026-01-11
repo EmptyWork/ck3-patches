@@ -1,0 +1,165 @@
+widget = {
+    visible = "[And( Not( IsGameViewOpen('barbershop') ), And( Not( IsPauseMenuShown ), IsDefaultGUIMode))]"
+    layer = bottom
+
+    name = extra_button
+    parentanchor = bottom|right
+    widgetanchor = bottom|right
+    position = { 0 0 }
+    size = { 100% 100% }
+    using = Animation_ShowHide_Quick
+
+    flowcontainer = {
+        position = { -650 0 }
+        parentanchor = right|bottom
+        ignoreinvisible = yes
+
+        widget = {
+            size = { 200% 100% }
+            widget = {
+                widgetanchor = left|bottom
+                position = { -65 85 }
+                size = { 200% 100% }
+
+                widget = {
+                    max_width = 288
+                    size = { 50% 100% }
+                    background = {
+
+                        spriteType = Corneredtiled
+                        texture_density = 2
+                        texture = "gfx/interface/skinned/resource_panel_start.dds"
+                        mirror = vertical
+                    }
+                }
+
+                widget = {
+                    size = { 100% 100% }
+                    background = {
+                        spriteType = Corneredtiled
+                        margin_left = -94
+                        texture_density = 2
+                        texture = "gfx/interface/skinned/resource_panel_piece.dds"
+                        mirror = vertical
+                    }
+                }
+            }
+        }
+
+        extra_button_hud = {
+            onclick = "[ExecuteConsoleCommand('debug_mode')]"
+
+            tooltip_offset = { 4 0 }
+            tooltip = EAZBI_DEBUG_MODE_TOOLTIP
+
+            highlight_icon = {
+                parentanchor = center
+                position = { 0 1 }
+                size = { 40 40 }
+                texture = "gfx/interface/icons/message_feed/dread.dds"
+
+                glow = {
+                    color = { 0 0 0 0.8 }
+                    glow_radius = 3
+                    using = Glow_Standard
+                }
+            }
+        }
+
+        extra_button_hud = {
+            visible = "[Not(EqualTo_string(Localize('eazbi_acs_enabled'), 'acs_any_close_realm - check'))]"
+            onclick = "[GetVariableSystem.Toggle( 'acs_window_toggle')]"
+
+            tooltip_offset = { 4 0 }
+            tooltip = EAZBI_ACS_TOOLTIP
+
+            highlight_icon = {
+                parentanchor = center
+                position = { 0 1 }
+                size = { 40 40 }
+                texture = "gfx/interface/icons/icon_battle_advantage.dds"
+
+                glow = {
+                    color = { 0 0 0 0.8 }
+                    glow_radius = 3
+                    using = Glow_Standard
+                }
+            }
+        }
+
+        extra_button_hud = {
+            visible = "[Not(EqualTo_string(Localize('eazbi_advcm_enabled'), 'ADVCM_VIEW_TITLE - check'))]"
+            onclick = "[GetVariableSystem.Toggle('advcm_main_visible')]"
+            tooltip_offset = { 4 0 }
+            tooltip = EAZBI_ADVCM_TOOLTIP
+
+            highlight_icon = {
+                parentanchor = center
+                position = { 0 1 }
+                size = { 40 40 }
+                texture = "gfx/interface/icons/character_interactions/icon_hostile.dds"
+
+                glow = {
+                    color = { 0 0 0 0.8 }
+                    glow_radius = 3
+                    using = Glow_Standard
+                }
+            }
+        }
+
+    }
+}
+
+types EHUD {
+    type extra_button_hud = button_normal {
+        effectname = "NoHighlight"
+        mirror = horizontal
+        framesize = { 103 102 }
+        size = { 52 52 }
+        texture = "gfx/interface/skinned/button_hud_character_bar.dds"
+        using = tooltip_ne
+
+        state = {
+            name = _show
+            frame = 1
+            position_y = 2
+
+            using = Animation_Curve_Default
+            duration = 0.25
+        }
+
+        state = {
+            name = _mouse_hierarchy_enter
+            frame = 2
+            position_y = 0
+
+            using = Animation_Curve_Default
+            duration = 0.1
+        }
+
+        state = {
+            name = _mouse_leave
+            frame = 1
+            position_y = 2
+
+            using = Animation_Curve_Default
+            duration = 0.25
+        }
+
+        state = {
+            name = _mouse_press
+            frame = 3
+            position_y = 0
+        }
+
+        state = {
+            name = _mouse_release
+            frame = 2
+            position_y = 2
+
+            using = Animation_Curve_Default
+            duration = 0.25
+        }
+    }
+
+}

@@ -1,0 +1,33 @@
+﻿eazbi_patch_passed_palace_exam_spouse_modifier = {
+    icon = merit_positive
+    character_max_merit_level_add = 2
+}
+
+imperial_favor_modifier = {
+    icon = influence_positive
+    monthly_influence = 2
+    monthly_income_mult = 0.2
+    knight_effectiveness_mult = 0.25
+    army_maintenance_mult = -0.25
+    men_at_arms_recruitment_cost = -0.1
+}
+
+movement_pacifist_modifier = {
+    icon = influence_positive
+}
+
+mercy_army_modifier = {
+    icon = martial_positive
+    enemy_hard_casualty_modifier = -5
+    army_toughness_mult = 2
+    monthly_tyranny = -10
+    naval_movement_speed_mult = 5
+    movement_speed = 7
+    advantage = 20
+}
+
+diplomat_modifier = {
+    icon = diplomacy_positive
+    
+    diplomatic_range_mult = 5
+}

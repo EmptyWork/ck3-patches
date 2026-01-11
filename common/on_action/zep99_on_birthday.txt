@@ -1,0 +1,5 @@
+﻿on_birthday = {
+	events = {
+		zep_restorebody.1
+	}
+}

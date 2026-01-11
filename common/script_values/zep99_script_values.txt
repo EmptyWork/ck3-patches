@@ -1,0 +1,844 @@
+﻿house_power_score = {
+    value = {
+        value = 0
+
+        save_temporary_scope_as = target_house
+        # Add a small amount of score for each house member within the realm (less for Japan)
+        if = {
+            limit = {
+                exists = house_head
+            }
+
+            if = {
+                limit = {
+                    house_head = { government_is_japanese_trigger = yes }
+                }
+                add = {
+                    every_house_member = {
+                        limit = { top_liege = scope:target_house.house_head.top_liege }
+                        add = 1.5
+                    }
+                    desc = members_in_realm_desc
+                }
+            }
+            else = {
+                add = {
+                    every_house_member = {
+                        limit = { top_liege = scope:target_house.house_head.top_liege }
+                        add = 3
+                    }
+                    desc = members_in_realm_desc
+                }
+            }
+
+            # Add scoring based on the House Head's Level of Influence
+            if = {
+                limit = {
+                    house_head = {
+                        NOT = { government_has_flag = government_has_merit }
+                        influence_level >= 1
+                    }
+                }
+                add = {
+                    value = house_head.influence_level
+                    multiply = 5
+                    desc = house_head_influence_level_desc
+                }
+            }
+
+            # Add scoring based on the House head's Merit Rank
+            if = {
+                limit = {
+                    house_head = {
+                        government_has_flag = government_has_merit
+                        merit_level >= 1
+                    }
+                }
+                add = {
+                    value = house_head.merit_level
+                    multiply = 5
+                    desc = house_head_merit_level_desc
+                }
+            }
+
+            # House head is a movement leader
+            if = {
+                limit = {
+                    house_head = {
+                        any_character_situation = { situation_type = dynastic_cycle }
+                        is_any_movement_leader = yes
+                    }
+                }
+                add = {
+                    value = 10
+                    desc = house_head_is_movement_leader_desc
+                }
+            }
+
+            # Add scoring for every house member on top liege's council - Higher for ministers
+            if = {
+                limit = {
+                    exists = house_head.top_liege
+                    house_head.top_liege = {
+                        any_councillor = {
+                            exists = house
+                            scope:target_house ?= house
+                        }
+                    }
+                }
+                add = {
+                    house_head.top_liege = {
+                        every_councillor = {
+                            limit = {
+                                exists = house
+                                scope:target_house ?= house
+                            }
+                            add = 15
+                        }
+                        if = {
+                            limit = {
+                                tgp_has_access_to_ministry_trigger = yes
+                            }
+                            multiply = 2
+                        }
+                    }
+                    desc = house_members_on_council_desc
+                }
+            }
+
+            # A house member is the favored ministers
+            if = {
+                limit = {
+                    house_head.top_liege ?= {
+                        employs_court_position = favored_minister_court_position
+                        court_position:favored_minister_court_position = {
+                            house ?= scope:target_house
+                        }
+                    }
+                }
+                add = {
+                    value = 10
+                    desc = house_member_is_favored_minister_desc
+                }
+            }
+
+            # Malus for not practicing the state faith
+            if = {
+                limit = {
+                    house_head.top_liege ?= { government_allows = state_faith }
+                    NOT = { house_head.top_liege.primary_title.state_faith ?= scope:target_house.house_head.faith }
+                }
+                add = {
+                    value = -25
+                    desc = house_head_different_faith_powerful_family_rating
+                }
+            }
+
+            # Estate building bonuses
+            if = { # Market
+                limit = {
+                    house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_6 }
+                }
+                add = {
+                    value = estate_powerful_family_rating_6_value
+                    desc = estate_buildings_desc
+                }
+            }
+            else_if = {
+                limit = {
+                    house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_5 }
+                }
+                add = {
+                    value = estate_powerful_family_rating_5_value
+                    desc = estate_buildings_desc
+                }
+            }
+            else_if = {
+                limit = {
+                    house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_4 }
+                }
+                add = {
+                    value = estate_powerful_family_rating_4_value
+                    desc = estate_buildings_desc
+                }
+            }
+            else_if = {
+                limit = {
+                    house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_3 }
+                }
+                add = {
+                    value = estate_powerful_family_rating_3_value
+                    desc = estate_buildings_desc
+                }
+            }
+            else_if = {
+                limit = {
+                    house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_2 }
+                }
+                add = {
+                    value = estate_powerful_family_rating_2_value
+                    desc = estate_buildings_desc
+                }
+            }
+            else_if = {
+                limit = {
+                    house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating }
+                }
+                add = {
+                    value = estate_powerful_family_rating_1_value
+                    desc = estate_buildings_desc
+                }
+            }
+            if = { # Catacombs
+                limit = {
+                    exists = house_head.dynasty
+                    house_head.domicile ?= { has_domicile_parameter = estate_powerful_family_rating_per_dynasty_level }
+                }
+                add = {
+                    value = estate_increase_powerful_famil_rating_per_dynasty_level_value
+                    multiply = house_head.dynasty.dynasty_prestige_level
+                    desc = estate_buildings_desc
+                }
+            }
+
+            # When your estate is located in the realm's capital
+            if = {
+                limit = {
+                    house_head = {
+                        exists = top_liege.capital_province
+                        domicile ?= {
+                            is_domicile_type = estate
+                            domicile_location = prev.top_liege.capital_province
+                        }
+                    }
+                }
+                add = {
+                    value = 10
+                    desc = estate_in_capital_desc
+                }
+            }
+
+            # Obligation/Theme Administration bonus
+            if = {
+                limit = {
+                    house_head = { vassal_contract_has_flag = admin_prestige_obligation_bonus }
+                }
+                add = {
+                    value = 10
+                    desc = imperial_theme_type_desc
+                }
+            }
+
+            # Heart of the Family Diplomacy Lifestyle Perk
+            if = {
+                limit = { house_head = { has_perk = familial_familiar_perk } }
+                add = {
+                    value = 10
+                    desc = familial_familiar_perk_name
+                }
+            }
+
+            # Base score increase from Power is a Ladder dynasty legacy perk
+            if = {
+                limit = {
+                    house_head.dynasty ?= { ep3_administrative_legacy_track_perks >= 3 }
+                }
+                add = {
+                    value = 15
+                    desc = house_power_ep3_administrative_legacy_3
+                }
+            }
+
+            # Merit Dynasty Legacy Perk
+            if = {
+                limit = {
+                    house_head.dynasty ?= { has_dynasty_perk = tgp_chinese_legacy_4 }
+                }
+                add = {
+                    value = 15
+                    desc = movement_power_chinese_legacy_4
+                }
+            }
+
+            # From Mass Arrests Decision
+            if = {
+                limit = { house_head = { has_character_flag = mass_arrests_house_power_malus } }
+                add = {
+                    value = -15
+                    desc = ep3_mass_arrests_house_power_malus
+                }
+            }
+
+            if = {
+                limit = { house_head.confederation ?= { leading_house ?= scope:target_house } }
+                add = {
+                    value = 0
+                    house_head.confederation = {
+                        every_confederation_member_house = { add = 10 }
+                    }
+                    desc = led_bloc_size_desc
+                }
+            }
+
+            # The number of governorships the house holds
+            multiply = {
+                value = 1
+                every_house_member = {
+                    limit = {
+                        # Using the triggers of is_governor directly to save performance
+                        is_landed = yes
+                        government_allows = administrative
+                        top_liege != this
+                        highest_held_title_tier >= main_administrative_tier
+                        house.house_head.top_liege ?= top_liege
+                    }
+                    add = 0.4 # Let's add a multiplier to the overall score for each governorship
+                }
+                desc = held_governoships_desc
+            }
+
+            # Bonus for being the Ceremonial house
+            if = {
+                limit = { house_head = { tgp_is_in_ceremonial_house_trigger = yes } }
+                add = {
+                    value = 100
+                    desc = tgp_ceremonial_house_desc
+                }
+            }
+
+            # Bonus for being the imperial house (we deliberately but this at the end, behind the governorship multiplier, as an added bonus on top of everything else)
+            if = {
+                limit = {
+                    any_house_member = {
+                        top_liege = this
+                        primary_title.tier >= tier_empire
+                        house.house_head.top_liege ?= top_liege
+                    }
+                }
+                add = {
+                    value = 100
+                    desc = imperial_house_desc
+                }
+            }
+
+            add = {
+                value = 0
+                every_house_member = {
+                    limit = {
+                        is_immortal = yes
+                        age >= 200
+                    }
+                    add = {
+                        value = 50
+                    }
+                }
+                desc = house_member_is_an_immortal
+            }
+
+            if = {
+                limit = {
+                    house_head = {
+                        is_immortal = yes
+                        age >= 200
+                    }
+                }
+                multiply = {
+                    value = 1.5
+                    desc = house_head_is_an_immortal
+                }
+            }
+
+            # Status Challenged
+            if = {
+                limit = { has_variable_list = status_challenged_by }
+                save_temporary_value_as = temp_total
+                subtract = {
+                    value = scope:temp_total
+                    multiply = {
+                        value = 0.05
+                        multiply = {
+                            value = 0
+                            every_in_list = {
+                                variable = status_challenged_by
+                                add = 1
+                            }
+                        }
+                    }
+                    desc = challenge_status_powerful_family_rating_modifier
+                }
+            }
+        }
+        else = {
+            add = {
+                value = -100
+                desc = house_is_lowborn_desc
+            }
+        }
+    }
+
+    round = yes
+}
+
+movement_power_character_individual_value = {
+    value = {
+        add = {
+            value = age
+            multiply = 0.5
+            desc = MOVEMENT_POWER_AGE
+        }
+        add = {
+            value = movement_power_character_individual_merit_value
+            desc = MOVEMENT_POWER_MERIT
+        }
+        add = {
+            value = influence_level
+            multiply = 5
+            desc = MOVEMENT_POWER_INFLUENCE
+        }
+        add = {
+            value = 0
+            every_maa_regiment = {
+                add = 10
+            }
+            if = {
+                limit = {
+                    situation:dynastic_cycle ?= {
+                        situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
+                    }
+                }
+                multiply = 0.5
+            }
+            desc = MOVEMENT_POWER_MILITARY_STRENGTH
+        }
+        add = {
+            value = primary_title.tier
+            multiply = 5
+            desc = MOVEMENT_POWER_TIER
+        }
+        if = {
+            limit = {
+                exists = top_liege
+                is_diarch_of_target = top_liege
+                top_liege = {
+                    has_diarchy_type = grand_secretariat
+                }
+            }
+            add = {
+                value = 100
+                desc = MOVEMENT_POWER_GRAND_SECRETARIAT
+            }
+        }
+        if = {
+            limit = {
+                exists = top_liege
+                is_diarch_of_target = top_liege
+                top_liege = {
+                    NOT = { has_diarchy_type = grand_secretariat }
+                }
+            }
+            add = {
+                value = 50
+                desc = MOVEMENT_POWER_DIARCH
+            }
+        }
+        if = {
+            limit = {
+                exists = top_liege
+                is_councillor_of = top_liege
+            }
+            add = {
+                value = 20
+                desc = MOVEMENT_POWER_MINISTER
+            }
+        }
+        if = {
+            limit = { subject_contract_has_flag = celestial_investiture_politics }
+            add = {
+                value = subject_standing
+                desc = MOVEMENT_POWER_IMPERIAL_GRACE
+            }
+        }
+        # Domicile buildings
+        if = {
+            limit = { exists = domicile }
+            add = {
+                value = 0
+                domicile = {
+                    if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_movement_study_04 }
+                        add = estate_movement_power_bonus_4_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_movement_study_03 }
+                        add = estate_movement_power_bonus_3_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_movement_study_02 }
+                        add = estate_movement_power_bonus_2_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_movement_study_01 }
+                        add = estate_movement_power_bonus_1_value
+                    }
+                    if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_meeting_houses_04 }
+                        add = estate_movement_power_bonus_4_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_meeting_houses_03 }
+                        add = estate_movement_power_bonus_3_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_meeting_houses_02 }
+                        add = estate_movement_power_bonus_2_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_meeting_houses_01 }
+                        add = estate_movement_power_bonus_1_value
+                    }
+                    if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_teahouse_04 }
+                        add = estate_movement_power_bonus_4_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_teahouse_03 }
+                        add = estate_movement_power_bonus_3_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_teahouse_02 }
+                        add = estate_movement_power_bonus_2_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_teahouse_01 }
+                        add = estate_movement_power_bonus_1_value
+                    }
+                    if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_guesthouse_04 }
+                        add = estate_movement_power_bonus_4_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_guesthouse_03 }
+                        add = estate_movement_power_bonus_3_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_guesthouse_02 }
+                        add = estate_movement_power_bonus_2_value
+                    }
+                    else_if = {
+                        limit = { has_domicile_building_or_higher = east_asian_estate_guesthouse_01 }
+                        add = estate_movement_power_bonus_1_value
+                    }
+
+                    if = {
+                        limit = { exists = owner.dynasty }
+                        if = {
+                            limit = { has_domicile_parameter = estate_movement_power_per_dynasty_prestige_level_bonus_1 }
+                            add = {
+                                value = estate_movement_power_per_dynasty_prestige_level_bonus_1_value
+                                multiply = owner.dynasty.dynasty_prestige_level
+                            }
+                        }
+                        else_if = {
+                            limit = { has_domicile_parameter = estate_movement_power_per_dynasty_prestige_level_bonus_2 }
+                            add = {
+                                value = estate_movement_power_per_dynasty_prestige_level_bonus_2_value
+                                multiply = owner.dynasty.dynasty_prestige_level
+                            }
+                        }
+                        else_if = {
+                            limit = { has_domicile_parameter = estate_movement_power_per_dynasty_prestige_level_bonus_3 }
+                            add = {
+                                value = estate_movement_power_per_dynasty_prestige_level_bonus_3_value
+                                multiply = owner.dynasty.dynasty_prestige_level
+                            }
+                        }
+                    }
+                }
+                desc = estate_buildings_desc
+            }
+        }
+        # Family aspirations
+        if = {
+            limit = { exists = house }
+            # Piety level
+            add = {
+                value = 0
+                house = {
+                    if = {
+                        limit = { has_house_power_parameter = movement_power_per_piety_level_5 }
+                        add = {
+                            value = movement_power_per_piety_level_bonus_5_value
+                            multiply = prev.piety_level
+                        }
+                    }
+                    else_if = {
+                        limit = { has_house_power_parameter = movement_power_per_piety_level_4 }
+                        add = {
+                            value = movement_power_per_piety_level_bonus_4_value
+                            multiply = prev.piety_level
+                        }
+                    }
+                    else_if = {
+                        limit = { has_house_power_parameter = movement_power_per_piety_level_3 }
+                        add = {
+                            value = movement_power_per_piety_level_bonus_3_value
+                            multiply = prev.piety_level
+                        }
+                    }
+                    else_if = {
+                        limit = { has_house_power_parameter = movement_power_per_piety_level_2 }
+                        add = {
+                            value = movement_power_per_piety_level_bonus_2_value
+                            multiply = prev.piety_level
+                        }
+                    }
+                    else_if = {
+                        limit = { has_house_power_parameter = movement_power_per_piety_level_1 }
+                        add = {
+                            value = movement_power_per_piety_level_bonus_1_value
+                            multiply = prev.piety_level
+                        }
+                    }
+                }
+                desc = PIETY_LEVEL_CONCEPT
+            }
+            # Prestige level
+            add = {
+                value = 0
+                house = {
+                    if = {
+                        limit = { has_house_power_parameter = movement_power_per_prestige_level_5 }
+                        add = {
+                            value = movement_power_per_prestige_level_bonus_5_value
+                            multiply = prev.prestige_level
+                        }
+                    }
+                    else_if = {
+                        limit = { has_house_power_parameter = movement_power_per_prestige_level_4 }
+                        add = {
+                            value = movement_power_per_prestige_level_bonus_4_value
+                            multiply = prev.prestige_level
+                        }
+                    }
+                    else_if = {
+                        limit = { has_house_power_parameter = movement_power_per_prestige_level_3 }
+                        add = {
+                            value = movement_power_per_prestige_level_bonus_3_value
+                            multiply = prev.prestige_level
+                        }
+                    }
+                    else_if = {
+                        limit = { has_house_power_parameter = movement_power_per_prestige_level_2 }
+                        add = {
+                            value = movement_power_per_prestige_level_bonus_2_value
+                            multiply = prev.prestige_level
+                        }
+                    }
+                    else_if = {
+                        limit = { has_house_power_parameter = movement_power_per_prestige_level_1 }
+                        add = {
+                            value = movement_power_per_prestige_level_bonus_1_value
+                            multiply = prev.prestige_level
+                        }
+                    }
+                }
+                desc = PRESTIGE_LEVEL_CONCEPT
+            }
+        }
+        # Cycle dependent values
+        if = {
+            limit = {
+                situation:dynastic_cycle ?= {
+                    situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
+                }
+            }
+            add = {
+                value = "has_trait_xp(confucian_education)"
+                desc = MOVEMENT_POWER_CONFUCIAN_EXP
+            }
+            add = {
+                value = "has_trait_xp(governor)"
+                desc = MOVEMENT_POWER_GOVERNOR_EXP
+            }
+        }
+        else = {
+            add = {
+                value = "has_trait_xp(confucian_education)"
+                multiply = 0.5
+                desc = MOVEMENT_POWER_CONFUCIAN_EXP
+            }
+            add = {
+                value = "has_trait_xp(governor)"
+                multiply = 0.5
+                desc = MOVEMENT_POWER_GOVERNOR_EXP
+            }
+        }
+        if = {
+            limit = {
+                exists = var:grand_campaign_won
+            }
+            add = {
+                value = var:grand_campaign_won
+                desc = movement_power_increased_grand_campaign_name
+            }
+        }
+        if = {
+            limit = {
+                exists = var:grand_campaign_lost
+            }
+            add = {
+                value = var:grand_campaign_lost
+                desc = movement_power_decreased_grand_campaign_name
+            }
+        }
+        # Dynasty Legacy
+        if = {
+            limit = {
+                dynasty ?= {
+                    has_dynasty_perk = tgp_chinese_legacy_4
+                }
+            }
+            add = {
+                value = dynasty_legacy_movement_power_bonus_value
+                desc = movement_power_chinese_legacy_4
+            }
+        }
+        # Temporary modifiers, the decrease/increase has to be updated yearly in update_modified_movement_power_effect
+        if = {
+            limit = {
+                exists = var:movement_power_increased_scheme
+            }
+            add = {
+                value = var:movement_power_increased_scheme
+                desc = movement_power_increased_scheme_name
+            }
+        }
+        if = {
+            limit = {
+                exists = var:movement_power_decreased_scheme
+            }
+            add = {
+                value = var:movement_power_decreased_scheme
+                desc = movement_power_decreased_scheme_name
+            }
+        }
+        if = {
+            limit = {
+                exists = var:movement_power_increased_event
+            }
+            add = {
+                value = var:movement_power_increased_event
+                desc = movement_power_increased_event_name
+            }
+        }
+        if = {
+            limit = {
+                exists = var:movement_power_decreased_event
+            }
+            add = {
+                value = var:movement_power_decreased_event
+                desc = movement_power_decreased_event_name
+            }
+        }
+        if = {
+            limit = {
+                exists = var:movement_power_decreased_diarchy
+            }
+            add = {
+                value = var:movement_power_decreased_diarchy
+                desc = movement_power_decreased_diarchy_name
+            }
+        }
+        if = {
+            limit = {
+                is_immortal = yes
+            }
+            add = {
+                value = 200
+                desc = is_an_immortal
+            }
+        }
+        # Multipliers - Keep at the end!
+        if = {
+            limit = {
+                has_court_position = favored_minister_court_position
+            }
+            multiply = {
+                value = 1
+                add = favored_minister_movement_power_bonus_value
+                desc = favored_minister_desc
+            }
+        }
+    }
+}
+
+year_mother_adult = {
+    value = {
+        value = 0
+        if = {
+            limit = {
+                exists = scope:actor.mother
+            }
+            add = scope:actor.mother.year_of_birth
+        }
+        add = 16
+    }
+}
+
+year_father_adult = {
+    value = {
+        value = 0
+        if = {
+            limit = {
+                exists = scope:actor.father
+            }
+            add = scope:actor.father.year_of_birth
+        }
+        add = 16
+    }
+}
+
+year_father_difference = {
+    value = {
+        value = -100
+        if = {
+            limit = {
+                exists = scope:actor.father
+            }
+			add = 100
+            add = year_father_adult
+            add = {
+                value = scope:recipient.year_of_birth
+                multiply = -1
+            }
+        }
+    }
+}
+
+year_mother_difference = {
+    value = {
+        value = -100
+        if = {
+            limit = {
+                exists = scope:actor.mother
+            }
+			add = 100
+            add = year_mother_adult
+            add = {
+                value = scope:recipient.year_of_birth
+                multiply = -1
+            }
+        }
+    }
+}
+
+age_difference = {
+	value = {
+		value = 0
+		add = scope:secondary_recipient.age
+		add = {
+			value = scope:recipient.age
+			multiply = -1
+		}
+	}
+}

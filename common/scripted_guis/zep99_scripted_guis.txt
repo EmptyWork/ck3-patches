@@ -1,0 +1,55 @@
+﻿EP_DESTROY_BUILDING = {
+    scope = province
+    effect = {
+        # Hill Forts
+        if = {
+            limit = { has_building_or_higher = hill_forts_01 }
+            remove_building = hill_forts_01
+            remove_building = hill_forts_02
+            remove_building = hill_forts_03
+            remove_building = hill_forts_04
+            remove_building = hill_forts_05
+            remove_building = hill_forts_06
+            remove_building = hill_forts_07
+            remove_building = hill_forts_08
+        }
+
+        # Waterworks
+        else_if = {
+            limit = { has_building_or_higher = waterworks_01 }
+            remove_building = waterworks_01
+            remove_building = waterworks_02
+            remove_building = waterworks_03
+            remove_building = waterworks_04
+            remove_building = waterworks_05
+            remove_building = waterworks_06
+            remove_building = waterworks_07
+            remove_building = waterworks_08
+        }
+
+        # Paddy Fields
+        else_if = {
+            limit = { has_building_or_higher = paddy_fields_01 }
+            remove_building = paddy_fields_01
+            remove_building = paddy_fields_02
+            remove_building = paddy_fields_03
+            remove_building = paddy_fields_04
+            remove_building = paddy_fields_05
+            remove_building = paddy_fields_06
+            remove_building = paddy_fields_07
+            remove_building = paddy_fields_08
+        }
+    }
+}
+
+EP_HAS_BUILDING = {
+    scope = province
+    is_shown = {
+        OR = {
+            has_building_or_higher = hill_forts_01
+            has_building_or_higher = waterworks_01
+            has_building_or_higher = paddy_fields_01 
+        }
+        building_slots = 7
+    }
+}

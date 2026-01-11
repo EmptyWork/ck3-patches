@@ -1,0 +1,38 @@
+﻿l_english:
+satisfied_with_life: "Satisfied with Life"
+satisfied_with_life_confirm: "Time to Rest"
+satisfied_with_life_desc: "In the pursue of enlightenment, I have been through alot of things, so many things I have done and I have learn, now it is time for me to seek the inner piece of mind. \n\n#weak After a lifetime of study and discovery. Now it is time for me to seek peace and the simple joys of life.#!"
+satisfied_with_life_tooltip: "You will gain the [trait|E] [GetTrait('content_with_life').GetName( GetNullCharacter )]"
+
+rekindle_ambition: "Rekindle Ambition"
+rekindle_ambition_confirm: "Time to Focus"
+rekindle_ambition_desc: "Though grief once dulled my fire of will. Now it is time for me to rise again with renewed purpose and drive."
+rekindle_ambition_tooltip: "You will lose the [trait|E] [GetTrait('content_with_life').GetName( GetNullCharacter )]"
+
+life_of_poverty: "Life of Poverty"
+life_of_poverty_confirm: "For God and Glory"
+life_of_poverty_desc: "In devotion to God and the greater good. I live a humble life, giving freely to those in need."
+life_of_poverty_tooltip: "You will gain the [trait|E] [GetTrait('life_of_donation').GetName( GetNullCharacter )]"
+
+end_of_promise: "End of Promise"
+end_of_promise_confirm: "Forgive Us, God"
+end_of_promise_desc: "With enemies gathering and danger near, I must now invest in strength rather than charity."
+end_of_promise_tooltip: "You will lose the [trait|E] [GetTrait('life_of_donation').GetName( GetNullCharacter )]"
+
+focus_on_aspect: "Personal Focus"
+focus_on_aspect_desc: "As a talented ruler that have plenty of things to do. It will be more efficient for you to focus on one aspect of your land.\n\n#weak You should focus on one of these aspects.#!"
+focus_on_aspect_button: "Time to chose"
+focus_on_aspect_tooltip: "You will gain or lose one of [modifiers|E] based on the focus you chose."
+focus_on_aspect_confirm: "Focus on this"
+
+focus_on_aspect_mercy: "Mercy Focus"
+focus_on_aspect_mercy_desc: "Mercy"
+remove_focus_on_aspect_mercy: "Stop Mercy Focus"
+mercy_tooltip: "You will gain or lose [GetModifier('mercy_army_modifier').GetNameWithTooltip]"
+# lose_mercy_tooltip: "You will gain or lose [GetModifier('mercy_army_modifier').GetNameWithTooltip]"
+
+focus_on_aspect_diplomat: "Diplomat Focus"
+focus_on_aspect_diplomat_desc: "Diplomat"
+remove_focus_on_aspect_diplomat: "Stop Diplomat Focus"
+diplomat_tooltip: "You will gain or lose [GetModifier('diplomat_modifier').GetNameWithTooltip]"
+# lose_diplomat_tooltip: "You will gain or lose [GetModifier('diplomat_modifier').GetNameWithTooltip]"

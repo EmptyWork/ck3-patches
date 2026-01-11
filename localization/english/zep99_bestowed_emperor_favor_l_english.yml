@@ -1,0 +1,13 @@
+﻿l_english:
+
+eazbi_patch_add_to_emperor_support_interaction: "Add"
+eazbi_patch_add_to_emperor_support_interaction_desc: "Add"
+eazbi_patch_check_emperor_support_interaction: "Check #weak (Debug Only)#!"
+eazbi_patch_check_emperor_support_interaction_desc: "Check #weak (Debug Only)#!"
+eazbi_patch_remove_from_emperor_support_interaction: "Remove"
+eazbi_patch_remove_from_emperor_support_interaction_desc: "Remove"
+eazbi_patch_remove_from_emperor_support_except_character_interaction: "Remove But Me #weak (Debug Only)#!"
+eazbi_patch_remove_from_emperor_support_except_character_interaction_desc: "Remove But Me #weak (Debug Only)#!"
+eazbi_patch_request_army_with_imperial_support_interaction: "Use Imperial Support"
+
+emperor_support_positive: "Receive Imperial favor from [actor.GetShortUIName|U]"

@@ -1,0 +1,12 @@
+﻿l_english:
+DESTROY_BUILDING_HEADER:2 "Remove Building"
+DESTROY_BUILDING_TOOLTIP: "#T $DESTROY_BUILDING_HEADER$#!\n#alert_trial @alert_icon! Currently [Title.GetNameNoTooltip|V] doesn't have #V Slots#! to be build on.#!\n\nYou will free a space for new [building|E] by #V #italic destroying one of the building#!#! in [Title.GetNameNoTooltip|V].\n\n$DESTROY_BUILDING_TOOLTIP_SEGMENT$"
+
+DESTROY_BUILDING_TOOLTIP_SEGMENT:0 "@warning_icon! #X This will remove selected [building|E] in descending order of #V $building_type_hill_forts_01$#X ;#! $building_type_waterworks_01$#!#!"
+
+EAZBI_DEBUG_MODE_TOOLTIP: "Toggle Debug Mode #weak (Think it) #!"
+EAZBI_ACS_TOOLTIP: "Advance Character Search #weak (Find it) #!"
+EAZBI_ADVCM_TOOLTIP: "Advance Cheat Menu #weak (Do it) #!"
+
+eazbi_acs_enabled: "$acs_any_close_realm$ - check"
+eazbi_advcm_enabled: "$ADVCM_VIEW_TITLE$ - check"
